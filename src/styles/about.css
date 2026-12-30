@@ -1,0 +1,1267 @@
+/* ============================================================
+   Chapter 08 — About Justin Dev Photography
+   Antique gold, deep maroon, teak black, warm amber, muted ivory.
+   ============================================================ */
+
+/* ---------- Lamp hall to camera: the doorway ---------- */
+
+.abt-enter {
+  position: relative;
+  z-index: 4;
+  height: 250vh;
+  height: 250svh;
+  background: #0c0806;
+}
+
+.abt-enter__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #0c0806;
+}
+
+.abt-enter__hall {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 62%,
+    #3f150f 0%,
+    #250d0b 34%,
+    #150a08 64%,
+    #0c0806 100%
+  );
+}
+
+.abt-enter__arch {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: min(66vw, 800px);
+  height: 88%;
+  transform: translateX(-50%);
+  border: 1px solid rgba(196, 154, 84, 0.2);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 42% 42% 0 0;
+  background: radial-gradient(ellipse 62% 72% at 50% 100%, rgba(120, 44, 26, 0.28), rgba(20, 10, 8, 0) 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Low golden light behind the camera. */
+.abt-enter__backlight {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: min(980px, 122vw);
+  height: 78%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse 46% 44% at 50% 50%,
+    rgba(255, 186, 104, 0.46) 0%,
+    rgba(240, 150, 66, 0.26) 30%,
+    rgba(170, 74, 32, 0.12) 52%,
+    rgba(20, 10, 8, 0) 72%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A thin cinematic streak of light. */
+.abt-enter__spark {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(620px, 86vw);
+  height: 2px;
+  transform: translate(-50%, -50%) scaleX(0.2);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 205, 140, 0) 0%,
+    rgba(255, 214, 150, 0.75) 50%,
+    rgba(255, 205, 140, 0) 100%
+  );
+  filter: blur(1.5px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Polished dark floor with a thin line of light at its far edge. */
+.abt-enter__floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  background: linear-gradient(
+    to bottom,
+    rgba(196, 154, 84, 0.2) 0%,
+    rgba(110, 50, 26, 0.34) 4%,
+    rgba(40, 18, 12, 0.62) 28%,
+    #0c0806 100%
+  );
+  border-top: 1px solid rgba(196, 154, 84, 0.24);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The camera, centered on its own axis with a mirrored reflection inside. */
+.abt-enter__camera {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 9%;
+  width: clamp(260px, 42vw, 520px);
+  margin: 0 auto;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.abt-enter__camera-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.6));
+}
+
+.abt-enter__lamps {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.abt-enter__slot {
+  position: absolute;
+  left: 50%;
+  display: block;
+  width: clamp(32px, 5.8vw, 90px);
+  margin-left: calc(clamp(32px, 5.8vw, 90px) / -2);
+  transform: translateX(calc(var(--dx) * clamp(40px, 7vw, 112px))) scale(var(--s, 1));
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+
+.abt-enter__slot--keep {
+  z-index: 2;
+}
+
+.abt-enter__lamp {
+  position: relative;
+  display: block;
+}
+
+.abt-enter__body {
+  position: relative;
+  display: block;
+}
+
+.abt-enter__glyph {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.6));
+}
+
+.abt-enter__mirror {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: block;
+  width: 100%;
+  transform: scaleY(-1);
+  opacity: 0.42;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 70%);
+  mask-image: linear-gradient(to top, #000 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.abt-enter__mirror .abt-enter__glyph {
+  filter: blur(1px);
+}
+
+.abt-enter__flame {
+  position: absolute;
+  left: 58%;
+  top: -2%;
+  width: 16%;
+  height: 30%;
+  transform: translate(-50%, -62%);
+  transform-origin: 50% 100%;
+  border-radius: 50% 50% 50% 50% / 66% 66% 34% 34%;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 62%,
+    #fff3d6 0%,
+    #ffd27a 32%,
+    #f08a2c 62%,
+    rgba(200, 80, 20, 0) 100%
+  );
+  filter: drop-shadow(0 0 8px rgba(240, 150, 60, 0.8));
+}
+
+.abt-enter__label {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: clamp(26px, 6vh, 64px);
+  margin: 0;
+  padding-left: 0.4em;
+  text-align: center;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.54rem, 0.9vw, 0.64rem);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Reduced motion: no pin, no movement — the camera stands still in warm light. */
+.abt-enter.is-static {
+  height: auto;
+}
+
+.abt-enter.is-static .abt-enter__sticky {
+  position: relative;
+  height: auto;
+  min-height: 78vh;
+  min-height: 78svh;
+}
+
+.abt-enter.is-static .abt-enter__arch {
+  opacity: 0.9;
+}
+
+.abt-enter.is-static .abt-enter__backlight {
+  opacity: 0.9;
+}
+
+.abt-enter.is-static .abt-enter__spark {
+  opacity: 0.6;
+  transform: translate(-50%, -50%) scaleX(1);
+}
+
+.abt-enter.is-static .abt-enter__floor {
+  opacity: 1;
+}
+
+.abt-enter.is-static .abt-enter__camera {
+  opacity: 1;
+}
+
+.abt-enter.is-static .abt-enter__slot:not(.abt-enter__slot--keep) {
+  display: none;
+}
+
+.abt-enter.is-static .abt-enter__label {
+  opacity: 1;
+}
+
+/* ---------- Section shell ---------- */
+
+.abt {
+  position: relative;
+  z-index: 4;
+  isolation: isolate;
+  color: var(--ivory);
+  background: #0c0806;
+}
+
+/* Shared scroll reveal: fade up. */
+.abt-fade {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 1.1s var(--ease-cinema),
+    transform 1.1s var(--ease-cinema);
+  transition-delay: var(--d, 0ms);
+}
+
+.abt-fade.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Section introduction ---------- */
+
+.abt-intro {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 96vh;
+  min-height: 96svh;
+  padding: clamp(120px, 22vh, 230px) var(--gutter) clamp(84px, 13vh, 140px);
+  text-align: center;
+  background:
+    radial-gradient(ellipse 52% 34% at 50% 0%, rgba(240, 162, 74, 0.32) 0%, rgba(140, 58, 28, 0.18) 40%, rgba(12, 8, 6, 0) 72%),
+    radial-gradient(ellipse 62% 48% at 50% 30%, rgba(120, 40, 24, 0.34) 0%, rgba(62, 20, 24, 0.18) 46%, rgba(12, 8, 6, 0) 76%),
+    linear-gradient(to bottom, #0c0806 0%, #150b08 34%, #1d0d0a 58%, #120a08 84%, #0c0806 100%);
+}
+
+.abt-intro__light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 40% 30% at 50% 12%, rgba(240, 162, 74, 0.14), rgba(240, 162, 74, 0) 70%),
+    linear-gradient(to bottom, rgba(12, 8, 6, 0) 52%, rgba(12, 8, 6, 0.66) 86%, #0c0806 100%);
+}
+
+.abt-intro__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.abt-intro__eyebrow,
+.abt-philosophy__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.6vw, 22px);
+  margin: 0;
+  padding-left: 0.4em;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.54rem, 1vw, 0.66rem);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.abt-intro__eyebrow-line {
+  display: block;
+  width: clamp(24px, 4vw, 60px);
+  height: 1px;
+  background: linear-gradient(to right, rgba(196, 154, 84, 0), var(--gold));
+}
+
+.abt-intro__eyebrow-line:last-child {
+  transform: scaleX(-1);
+}
+
+.abt-intro__title {
+  margin: clamp(24px, 4.6vh, 50px) 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 6.2vw, 6rem);
+  line-height: 1.02;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #f7ecda;
+}
+
+/* Each title line sits in a mask and slides up from below it. */
+.abt-intro__mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.09em;
+  margin-bottom: -0.09em;
+}
+
+.abt-intro__line {
+  display: block;
+  padding-left: 0.07em;
+  transform: translateY(112%);
+  opacity: 0;
+  transition:
+    transform 1.25s var(--ease-cinema),
+    opacity 0.9s ease;
+  transition-delay: var(--d, 0ms);
+  text-shadow:
+    0 2px 40px rgba(12, 8, 6, 0.7),
+    0 0 90px rgba(240, 162, 74, 0.12);
+}
+
+.abt-intro__mask.is-in .abt-intro__line {
+  transform: none;
+  opacity: 1;
+}
+
+.abt-intro__line--gold {
+  font-style: italic;
+  padding-right: 0.05em;
+  color: var(--brass-pale);
+  background: linear-gradient(180deg, #fbf1e0 0%, #e8c98f 52%, #c49a54 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+.abt-intro__rule {
+  display: block;
+  width: clamp(48px, 5vw, 72px);
+  height: 1px;
+  margin: clamp(22px, 3.8vh, 38px) auto;
+  background: linear-gradient(to right, rgba(196, 154, 84, 0), var(--gold) 50%, rgba(196, 154, 84, 0));
+}
+
+.abt-intro__support {
+  margin: 0;
+  max-width: 30em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 2vw, 1.62rem);
+  line-height: 1.5;
+  color: rgba(243, 234, 219, 0.86);
+  text-wrap: balance;
+}
+
+/* ---------- Brand story ---------- */
+
+.abt-brand {
+  position: relative;
+  padding: clamp(64px, 11vh, 130px) var(--gutter) clamp(60px, 10vh, 120px);
+  background:
+    radial-gradient(ellipse 55% 42% at 84% 8%, rgba(62, 20, 24, 0.5) 0%, rgba(62, 20, 24, 0) 70%),
+    radial-gradient(ellipse 42% 36% at 6% 90%, rgba(196, 154, 84, 0.08) 0%, rgba(196, 154, 84, 0) 70%),
+    #0d0806;
+}
+
+.abt-brand__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 5vw, 90px);
+  align-items: start;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.abt-brand__kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 clamp(14px, 2.4vh, 22px);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.54rem, 0.9vw, 0.64rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.abt-brand__kicker i {
+  display: block;
+  width: clamp(24px, 3vw, 44px);
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), rgba(196, 154, 84, 0.14));
+}
+
+.abt-brand__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.9vw, 3.7rem);
+  line-height: 1.06;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f7ecda;
+  text-wrap: balance;
+  text-shadow: 0 2px 40px rgba(12, 8, 6, 0.7);
+}
+
+.abt-brand__quote {
+  margin: clamp(14px, 2.4vh, 22px) 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  line-height: 1.4;
+  color: var(--brass-pale);
+}
+
+.abt-brand__body {
+  padding-left: clamp(20px, 3vw, 46px);
+  border-left: 1px solid rgba(196, 154, 84, 0.22);
+}
+
+.abt-brand__para {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.18rem, 1.9vw, 1.62rem);
+  line-height: 1.55;
+  color: rgba(243, 234, 219, 0.88);
+  text-wrap: pretty;
+}
+
+.abt-brand__para + .abt-brand__para {
+  margin-top: 1.05em;
+}
+
+/* ---------- Visual storytelling: editorial composition ---------- */
+
+.abt-story {
+  position: relative;
+  padding: clamp(70px, 12vh, 140px) var(--gutter) clamp(50px, 8vh, 96px);
+  background:
+    radial-gradient(ellipse 60% 34% at 12% 8%, rgba(62, 20, 24, 0.55) 0%, rgba(62, 20, 24, 0) 70%),
+    radial-gradient(ellipse 50% 30% at 90% 46%, rgba(196, 154, 84, 0.09) 0%, rgba(196, 154, 84, 0) 70%),
+    radial-gradient(ellipse 56% 30% at 26% 94%, rgba(62, 20, 24, 0.42) 0%, rgba(62, 20, 24, 0) 70%),
+    #0b0705;
+}
+
+.abt-story__head {
+  max-width: 1360px;
+  margin: 0 auto clamp(44px, 6.6vh, 78px);
+}
+
+.abt-story__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 clamp(14px, 2.2vh, 20px);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.54rem, 0.9vw, 0.64rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.abt-story__eyebrow span {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.4em;
+  letter-spacing: 0.06em;
+  color: var(--brass-pale);
+}
+
+.abt-story__eyebrow i {
+  display: block;
+  width: clamp(24px, 3vw, 44px);
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), rgba(196, 154, 84, 0.14));
+}
+
+.abt-story__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.4vw, 4.2rem);
+  line-height: 1.04;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f7ecda;
+  text-wrap: balance;
+}
+
+.abt-story__line {
+  margin: clamp(14px, 2.2vh, 20px) 0 0;
+  max-width: 34em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+  line-height: 1.5;
+  color: rgba(243, 234, 219, 0.82);
+  text-wrap: pretty;
+}
+
+.abt-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2.2vw, 34px);
+  row-gap: clamp(46px, 6vw, 92px);
+  align-items: start;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.abt-shot {
+  grid-column: var(--start, 1) / span var(--span, 12);
+  margin-top: var(--lift, 0px);
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 1.15s var(--ease-cinema),
+    transform 1.15s var(--ease-cinema);
+}
+
+.abt-shot.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.abt-shot__trigger {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.abt-shot__trigger:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 6px;
+}
+
+.abt-shot__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: #150d09;
+  border: 1px solid rgba(196, 154, 84, 0.24);
+  box-shadow:
+    0 38px 90px -40px rgba(0, 0, 0, 0.92),
+    0 0 80px -50px rgba(240, 162, 74, 0.3);
+}
+
+.abt-shot--main .abt-shot__media {
+  border-color: rgba(230, 201, 143, 0.38);
+  box-shadow:
+    0 56px 140px -50px rgba(0, 0, 0, 0.95),
+    0 0 120px -56px rgba(240, 162, 74, 0.42);
+}
+
+.abt-shot__media img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.96) brightness(0.93);
+  transition:
+    transform 1.4s var(--ease-cinema),
+    filter 0.6s ease;
+}
+
+.abt-shot__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  color: rgba(230, 201, 143, 0.7);
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, #2a1410, #120b08 80%);
+}
+
+.abt-shot.is-fallback .abt-shot__media img {
+  opacity: 0;
+}
+
+.abt-shot__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(12, 8, 6, 0.5) 0%,
+    rgba(12, 8, 6, 0.08) 36%,
+    rgba(12, 8, 6, 0) 60%
+  );
+}
+
+.abt-shot__tag {
+  position: absolute;
+  z-index: 3;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 9px 5px 11px;
+  border: 1px solid rgba(230, 201, 143, 0.32);
+  background: rgba(12, 8, 6, 0.58);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.5rem;
+  letter-spacing: 0.26em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: rgba(230, 201, 143, 0.82);
+  pointer-events: none;
+}
+
+.abt-shot__zoom {
+  position: absolute;
+  z-index: 3;
+  right: 12px;
+  top: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(230, 201, 143, 0.36);
+  background: rgba(12, 8, 6, 0.42);
+  color: var(--brass-pale);
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s var(--ease-cinema);
+  pointer-events: none;
+}
+
+.abt-shot__caption {
+  margin-top: clamp(14px, 2vh, 20px);
+  max-width: 34em;
+}
+
+.abt-shot__kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.5rem, 0.78vw, 0.6rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.abt-shot__kicker span {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.45em;
+  letter-spacing: 0.06em;
+  color: var(--brass-pale);
+}
+
+.abt-shot__kicker i {
+  display: block;
+  width: clamp(18px, 2.2vw, 32px);
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), rgba(196, 154, 84, 0.14));
+}
+
+.abt-shot__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.1vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #f7ecda;
+  transition: color 0.4s ease;
+}
+
+.abt-shot--main .abt-shot__title {
+  font-size: clamp(1.7rem, 2.8vw, 2.7rem);
+}
+
+.abt-shot__line {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 1.3vw, 1.16rem);
+  line-height: 1.5;
+  color: rgba(243, 234, 219, 0.78);
+  text-wrap: pretty;
+}
+
+.abt-story__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 1360px;
+  margin: clamp(48px, 7vh, 84px) auto 0;
+  text-align: center;
+}
+
+.abt-story__foot-rule {
+  width: clamp(60px, 8vw, 110px);
+  height: 1px;
+  background: linear-gradient(to right, rgba(196, 154, 84, 0), var(--gold), rgba(196, 154, 84, 0));
+}
+
+.abt-story__foot p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.55rem;
+  letter-spacing: 0.28em;
+  line-height: 1.8;
+  text-transform: uppercase;
+  color: rgba(230, 201, 143, 0.55);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .abt-shot__trigger:hover .abt-shot__media img,
+  .abt-shot__trigger:focus-visible .abt-shot__media img {
+    transform: scale(1.045);
+    filter: saturate(1.02) brightness(1);
+  }
+  .abt-shot__trigger:hover .abt-shot__zoom,
+  .abt-shot__trigger:focus-visible .abt-shot__zoom {
+    opacity: 1;
+    transform: none;
+  }
+  .abt-shot__trigger:hover .abt-shot__title {
+    color: var(--brass-pale);
+  }
+}
+
+/* ---------- Photography philosophy ---------- */
+
+.abt-philosophy {
+  position: relative;
+  padding: clamp(84px, 14vh, 160px) var(--gutter);
+  text-align: center;
+  background:
+    radial-gradient(ellipse 58% 46% at 50% 16%, rgba(120, 40, 24, 0.42) 0%, rgba(62, 20, 24, 0.22) 46%, rgba(12, 8, 6, 0) 76%),
+    linear-gradient(to bottom, #0c0806 0%, #190c09 30%, #22100c 56%, #120a08 82%, #0c0806 100%);
+}
+
+.abt-philosophy__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.abt-philosophy__title {
+  margin: clamp(20px, 3.2vh, 34px) 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4.6vw, 4.3rem);
+  line-height: 1.06;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f7ecda;
+  text-wrap: balance;
+  text-shadow: 0 2px 40px rgba(12, 8, 6, 0.7);
+}
+
+.abt-philosophy__rule {
+  display: block;
+  width: clamp(48px, 5vw, 72px);
+  height: 1px;
+  margin: clamp(22px, 3.6vh, 36px) auto 0;
+  background: linear-gradient(to right, rgba(196, 154, 84, 0), var(--gold) 50%, rgba(196, 154, 84, 0));
+}
+
+.abt-principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 38px);
+  max-width: 1240px;
+  margin: clamp(44px, 7vh, 80px) auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.abt-principle {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 40px) clamp(20px, 2.4vw, 34px) clamp(26px, 3.2vw, 44px);
+  border: 1px solid rgba(196, 154, 84, 0.22);
+  background:
+    linear-gradient(to bottom, rgba(196, 154, 84, 0.07) 0%, rgba(196, 154, 84, 0) 42%),
+    #0f0907;
+  box-shadow: 0 40px 90px -56px rgba(0, 0, 0, 0.9);
+}
+
+.abt-principle::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, rgba(196, 154, 84, 0), var(--gold) 50%, rgba(196, 154, 84, 0));
+  opacity: 0.7;
+}
+
+.abt-principle__num {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: rgba(196, 154, 84, 0.75);
+}
+
+.abt-principle__title {
+  margin: clamp(16px, 2.4vh, 24px) 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+  line-height: 1.12;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #f7ecda;
+}
+
+.abt-principle__text {
+  margin: clamp(10px, 1.6vh, 16px) 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.55;
+  color: rgba(243, 234, 219, 0.8);
+  text-wrap: pretty;
+}
+
+/* ---------- Brand location and coverage ---------- */
+
+.abt-place {
+  position: relative;
+  padding: clamp(72px, 12vh, 140px) var(--gutter);
+  background:
+    radial-gradient(ellipse 46% 50% at 22% 50%, rgba(196, 154, 84, 0.07) 0%, rgba(196, 154, 84, 0) 70%),
+    radial-gradient(ellipse 50% 40% at 88% 84%, rgba(62, 20, 24, 0.46) 0%, rgba(62, 20, 24, 0) 70%),
+    #0c0806;
+}
+
+.abt-place__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.abt-place__visual {
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 1.2s var(--ease-cinema),
+    transform 1.2s var(--ease-cinema);
+}
+
+.abt-place__visual.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.abt-place__visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.abt-place__ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: abt-ping 3.4s ease-out infinite;
+}
+
+@keyframes abt-ping {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.85;
+  }
+  70%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.abt-place__body {
+  min-width: 0;
+}
+
+.abt-place__eyebrow {
+  margin: 0 0 clamp(14px, 2.2vh, 20px);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.54rem, 0.9vw, 0.64rem);
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.abt-place__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  line-height: 1.12;
+  letter-spacing: 0.04em;
+  color: #f7ecda;
+  text-wrap: balance;
+}
+
+.abt-place__label {
+  display: block;
+  margin-bottom: clamp(8px, 1.4vh, 12px);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.52rem, 0.8vw, 0.6rem);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(230, 201, 143, 0.66);
+}
+
+.abt-place__rule {
+  display: block;
+  width: clamp(60px, 7vw, 96px);
+  height: 1px;
+  margin: clamp(20px, 3vh, 30px) 0;
+  background: linear-gradient(to right, var(--gold), rgba(196, 154, 84, 0.1));
+}
+
+.abt-place__cover {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  line-height: 1.3;
+  color: var(--brass-pale);
+  text-wrap: balance;
+}
+
+.abt-place__cover .abt-place__label {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: clamp(0.52rem, 0.8vw, 0.6rem);
+  color: rgba(230, 201, 143, 0.66);
+}
+
+/* ---------- Closing block: toward Enquiry & Booking ---------- */
+
+.abt-next {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(90px, 15vh, 170px) var(--gutter) clamp(100px, 16vh, 180px);
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse 74% 64% at 50% 112%,
+      rgba(224, 133, 56, 0.4) 0%,
+      rgba(110, 48, 24, 0.28) 40%,
+      rgba(11, 7, 5, 0) 74%
+    ),
+    linear-gradient(to bottom, #0c0806 0%, #140a08 60%, #1e0e09 100%);
+}
+
+.abt-next__glow {
+  position: absolute;
+  left: 50%;
+  bottom: -120px;
+  width: min(900px, 130vw);
+  height: 320px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 208, 138, 0.24), rgba(240, 162, 74, 0) 70%);
+  filter: blur(8px);
+}
+
+.abt-next__rule {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: clamp(44px, 8vh, 78px);
+  margin-bottom: clamp(20px, 3.4vh, 34px);
+  background: linear-gradient(to bottom, rgba(196, 154, 84, 0.05), var(--gold));
+}
+
+.abt-next__eyebrow {
+  position: relative;
+  margin: 0;
+  padding-left: 0.4em;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.54rem, 0.9vw, 0.66rem);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.abt-next__title {
+  position: relative;
+  margin: clamp(16px, 2.6vh, 26px) 0 0;
+  max-width: 15em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 5.2vw, 4.6rem);
+  line-height: 1.06;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brass-pale);
+  background: linear-gradient(180deg, #fbf1e0 0%, #e8c98f 52%, #c49a54 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-wrap: balance;
+}
+
+.abt-next__line {
+  position: relative;
+  margin: clamp(16px, 2.8vh, 28px) 0 0;
+  max-width: 28em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.9vw, 1.5rem);
+  line-height: 1.5;
+  color: rgba(243, 234, 219, 0.84);
+  text-wrap: balance;
+}
+
+.abt-next__hint {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: clamp(30px, 5.4vh, 56px) 0 0;
+  padding-left: 0.36em;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.6rem;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: rgba(230, 201, 143, 0.78);
+}
+
+.abt-next__hint-line {
+  display: block;
+  width: 1px;
+  height: clamp(26px, 4.6vh, 42px);
+  background: linear-gradient(to bottom, var(--brass-pale), rgba(230, 201, 143, 0));
+}
+
+/* ---------- Tablets and phones ---------- */
+
+@media (max-width: 899px) {
+  .abt-enter__floor {
+    height: 21%;
+  }
+  .abt-enter__camera {
+    bottom: 10%;
+  }
+  .abt-brand__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 40px);
+  }
+  .abt-brand__body {
+    padding-left: 0;
+    padding-top: clamp(20px, 3.4vh, 30px);
+    border-left: 0;
+    border-top: 1px solid rgba(196, 154, 84, 0.22);
+  }
+  .abt-grid {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(46px, 9vw, 72px);
+  }
+  .abt-shot {
+    margin-top: 0;
+    grid-column: auto;
+  }
+  .abt-shot__zoom {
+    display: none;
+  }
+  .abt-principles {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 560px;
+  }
+  .abt-place__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 44px);
+  }
+  .abt-place__visual {
+    order: 2;
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .abt-intro {
+    padding-top: clamp(96px, 22vh, 200px);
+  }
+  .abt-intro__eyebrow,
+  .abt-philosophy__eyebrow {
+    gap: 8px;
+    padding-left: 0.26em;
+    font-size: 0.5rem;
+    letter-spacing: 0.26em;
+  }
+  .abt-intro__eyebrow-line,
+  .abt-philosophy__eyebrow .abt-intro__eyebrow-line {
+    display: none;
+  }
+  .abt-intro__title {
+    font-size: clamp(1.9rem, 8.6vw, 3.3rem);
+    letter-spacing: 0.05em;
+    line-height: 1.06;
+  }
+  .abt-intro__line {
+    padding-left: 0.05em;
+  }
+  .abt-brand__name {
+    font-size: clamp(1.8rem, 7.6vw, 2.8rem);
+  }
+  .abt-story__title {
+    font-size: clamp(1.8rem, 7.4vw, 2.9rem);
+  }
+  .abt-philosophy__title {
+    font-size: clamp(1.7rem, 7vw, 2.8rem);
+  }
+  .abt-place__title {
+    font-size: clamp(1.7rem, 6.6vw, 2.6rem);
+  }
+  .abt-next__title {
+    letter-spacing: 0.05em;
+  }
+  .abt-enter__label {
+    letter-spacing: 0.32em;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .abt-fade,
+  .abt-shot,
+  .abt-place__visual {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .abt-intro__line {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+  .abt-place__ping {
+    animation: none;
+    opacity: 0.5;
+  }
+  .abt-shot__media img,
+  .abt-shot__zoom,
+  .abt-shot__title {
+    transition: none;
+  }
+  .abt-shot__trigger:hover .abt-shot__media img {
+    transform: none;
+  }
+}

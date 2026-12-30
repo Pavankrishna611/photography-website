@@ -1,0 +1,888 @@
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--teak-deep);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--teak-deep);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* clip keeps position: sticky working on the portfolio category bar */
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(196, 154, 84, 0.35);
+  color: var(--jasmine);
+}
+
+/* ---------- 3D stage and scroll track ---------- */
+
+.opening {
+  position: relative;
+  width: 100%;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--teak-deep);
+}
+
+.stage canvas {
+  display: block;
+  touch-action: pan-y;
+}
+
+/* The tall, invisible track that gives the page its scroll length. */
+/* One continuous track: Chapter 01 (lamp), Chapter 02 (mandap),
+   Chapter 03 (floating photographs), then the pass-through into the
+   portfolio gallery. The pass-through window is compressed so the warm
+   doorway never lingers on an empty glow; the gallery heading rises over
+   it during the last screen of the track. */
+#scroll-track {
+  position: relative;
+  z-index: 1;
+  height: 1250vh;
+  height: 1250svh;
+}
+
+/* ---------- Overlay (HTML text over the 3D scene) ---------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.overlay__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 78% 68% at 50% 54%,
+      rgba(12, 8, 6, 0) 42%,
+      rgba(12, 8, 6, 0.5) 80%,
+      rgba(7, 5, 3, 0.9) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(7, 5, 3, 0.78) 0%,
+      rgba(7, 5, 3, 0) 36%,
+      rgba(7, 5, 3, 0) 70%,
+      rgba(7, 5, 3, 0.55) 100%
+    );
+}
+
+/* Opaque warm light veil used for the dive through the reflection. */
+.overlay__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 72% 60% at 50% 62%,
+    #ffe3b0 0%,
+    #f3b968 20%,
+    #dd8f3d 40%,
+    #a8532a 58%,
+    #5a2118 76%,
+    #24100c 90%,
+    #120d0a 100%
+  );
+  will-change: opacity;
+}
+
+/* Gallery title shown inside the warm doorway, as part of the transition.
+   The real gallery heading takes over as the section rises over it. */
+.gallery-door {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.4vh, 14px);
+  padding: 0 20px;
+  text-align: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.gallery-door::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 58% 42% at 50% 50%,
+    rgba(9, 6, 4, 0.78) 0%,
+    rgba(9, 6, 4, 0.5) 46%,
+    rgba(9, 6, 4, 0) 76%
+  );
+}
+
+.gallery-door__eyebrow {
+  margin: 0;
+  padding-left: 0.32em;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.64rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--brass-pale);
+}
+
+.gallery-door__title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-left: 0.1em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 5.6vw, 4.2rem);
+  line-height: 1.04;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f7ecda;
+  text-shadow: 0 2px 34px rgba(7, 5, 3, 0.9);
+}
+
+.gallery-door__title span:last-child {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.gallery-door__line {
+  margin: clamp(4px, 1vh, 10px) 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1rem, 1.7vw, 1.3rem);
+  color: rgba(243, 234, 219, 0.88);
+  text-shadow: 0 2px 22px rgba(7, 5, 3, 0.9);
+}
+
+/* Warm light doorway that covers the pass through the central photograph.
+   It stays opaque behind the portfolio section that scrolls in below. */
+.gallery-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: 0;
+  background:
+    radial-gradient(
+      ellipse 56% 48% at 50% 48%,
+      rgba(255, 226, 173, 0.95) 0%,
+      rgba(240, 181, 106, 0.86) 11%,
+      rgba(192, 122, 58, 0.66) 26%,
+      rgba(107, 50, 28, 0.34) 46%,
+      rgba(12, 8, 6, 0) 70%
+    ),
+    #0c0806;
+  will-change: opacity;
+}
+
+.overlay__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
+}
+
+.overlay__chapter {
+  position: absolute;
+  top: clamp(20px, 3.4vh, 38px);
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 1px 12px rgba(7, 5, 3, 0.9);
+}
+
+.overlay__chapter-num {
+  color: var(--brass-pale);
+}
+
+.overlay__chapter-line {
+  width: clamp(22px, 3vw, 40px);
+  height: 1px;
+  background: linear-gradient(to right, rgba(196, 154, 84, 0.2), var(--gold));
+}
+
+.overlay__chapter--two,
+.overlay__chapter--three {
+  opacity: 0;
+  z-index: 3;
+}
+
+/* ---------- Brand lockup ---------- */
+
+.brand {
+  position: absolute;
+  top: clamp(78px, 13vh, 152px);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: min(93vw, 1120px);
+  text-align: center;
+  z-index: 1;
+}
+
+.brand__name {
+  margin: 0;
+  padding-left: 0.14em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.15rem, 8.6vw, 6.9rem);
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #f7ecda;
+  text-shadow:
+    0 2px 34px rgba(8, 5, 3, 0.72),
+    0 0 60px rgba(240, 162, 74, 0.1);
+  will-change: transform, opacity, filter;
+}
+
+.brand__rule {
+  display: block;
+  width: 54px;
+  height: 1px;
+  margin: clamp(14px, 2.4vh, 26px) auto clamp(10px, 1.8vh, 18px);
+  background: linear-gradient(
+    to right,
+    rgba(196, 154, 84, 0),
+    var(--gold) 50%,
+    rgba(196, 154, 84, 0)
+  );
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.brand__discipline {
+  margin: 0;
+  padding-left: 0.58em;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.62rem, 1.25vw, 0.8rem);
+  letter-spacing: 0.58em;
+  text-transform: uppercase;
+  color: var(--brass-pale);
+  text-shadow: 0 1px 14px rgba(8, 5, 3, 0.85);
+}
+
+.brand__tagline {
+  margin: clamp(12px, 2.2vh, 24px) 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.02rem, 1.9vw, 1.5rem);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: rgba(243, 234, 219, 0.88);
+  text-shadow: 0 2px 22px rgba(8, 5, 3, 0.8);
+}
+
+/* ---------- Scroll cue ---------- */
+
+.cue {
+  position: absolute;
+  left: var(--gutter);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(20px, 4.2vh, 44px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  z-index: 1;
+}
+
+.cue__label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.63rem;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: rgba(230, 201, 143, 0.85);
+  text-shadow: 0 1px 14px rgba(7, 5, 3, 0.9);
+}
+
+.cue__line {
+  display: block;
+  margin-left: 4px;
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(230, 201, 143, 0.15), var(--gold));
+  transform-origin: top;
+  animation: cue-grow 2.8s var(--ease-cinema) infinite;
+}
+
+@keyframes cue-grow {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  35% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  75% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+/* ---------- Chapter tease (end of the scroll) ---------- */
+
+.tease {
+  text-align: center;
+  padding: 0 20px;
+}
+
+.tease__eyebrow {
+  margin: 0;
+  padding-left: 0.32em;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.64rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.tease__title {
+  margin: clamp(8px, 1.6vh, 16px) 0 clamp(6px, 1.2vh, 12px);
+  padding-left: 0.1em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.3rem, 6.4vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f7ecda;
+  text-shadow: 0 2px 34px rgba(7, 5, 3, 0.82);
+}
+
+.tease__line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.02rem, 1.8vw, 1.4rem);
+  color: rgba(243, 234, 219, 0.86);
+  text-shadow: 0 2px 22px rgba(7, 5, 3, 0.9);
+}
+
+.teaser {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(34px, 9vh, 96px));
+  opacity: 0;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+.teaser::before {
+  content: '';
+  position: absolute;
+  inset: -36px -10px;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(7, 5, 3, 0.78) 0%,
+    rgba(7, 5, 3, 0.4) 45%,
+    rgba(7, 5, 3, 0) 72%
+  );
+}
+
+/* ---------- Mandap copy (Chapter 02 overlay) ---------- */
+
+.mandap-copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(20px, 4.4vh, 48px));
+  z-index: 3;
+  margin: 0 auto;
+  padding: 0 20px;
+  max-width: min(94vw, 820px);
+  text-align: center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Soft dark pool behind the words, so they read over the water reflection. */
+.mandap-copy::before {
+  content: '';
+  position: absolute;
+  inset: -30px -40px;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(7, 5, 3, 0.66) 0%,
+    rgba(7, 5, 3, 0.32) 46%,
+    rgba(7, 5, 3, 0) 74%
+  );
+}
+
+.mandap-copy__quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.85vw, 1.6rem);
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f7ecda;
+  text-wrap: balance;
+  text-shadow:
+    0 2px 26px rgba(7, 5, 3, 0.92),
+    0 0 60px rgba(7, 5, 3, 0.55);
+}
+
+.mandap-copy__rule {
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: clamp(10px, 1.6vh, 15px) auto;
+  background: linear-gradient(
+    to right,
+    rgba(196, 154, 84, 0),
+    var(--gold) 50%,
+    rgba(196, 154, 84, 0)
+  );
+}
+
+.mandap-copy__line {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.68rem, 1.05vw, 0.8rem);
+  letter-spacing: 0.2em;
+  color: var(--brass-pale);
+  text-shadow: 0 1px 14px rgba(7, 5, 3, 0.95);
+}
+
+/* ---------- Photographs copy (Chapter 03 overlay) ---------- */
+
+.photos-copy {
+  position: absolute;
+  top: clamp(56px, 8vh, 90px);
+  left: 0;
+  right: 0;
+  z-index: 3;
+  padding: 0 22px;
+  text-align: center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Soft dark pool behind the words, so they read over the photographs. */
+.photos-copy::before {
+  content: '';
+  position: absolute;
+  inset: -38px 2%;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(7, 5, 3, 0.82) 0%,
+    rgba(7, 5, 3, 0.52) 42%,
+    rgba(7, 5, 3, 0) 74%
+  );
+}
+
+.photos-copy__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.2rem, 2.5vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: 0.17em;
+  padding-left: 0.17em;
+  text-transform: uppercase;
+  color: #f7ecda;
+  text-wrap: balance;
+  text-shadow:
+    0 2px 28px rgba(7, 5, 3, 0.92),
+    0 0 60px rgba(7, 5, 3, 0.55);
+}
+
+.photos-copy__rule {
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: clamp(10px, 1.7vh, 16px) auto;
+  background: linear-gradient(
+    to right,
+    rgba(196, 154, 84, 0),
+    var(--gold) 50%,
+    rgba(196, 154, 84, 0)
+  );
+}
+
+.photos-copy__line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.02rem, 1.75vw, 1.45rem);
+  letter-spacing: 0.02em;
+  color: rgba(243, 234, 219, 0.9);
+  text-shadow: 0 2px 20px rgba(7, 5, 3, 0.9);
+}
+
+/* Small honesty note for the temporary placeholder images. */
+.media-note {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(14px, 2.4vh, 26px));
+  z-index: 4;
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.55rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(230, 201, 143, 0.6);
+  text-shadow: 0 1px 10px rgba(7, 5, 3, 0.95);
+  opacity: 0;
+}
+
+/* ---------- Static fallback (no 3D / reduced motion) ---------- */
+
+.static {
+  position: relative;
+  background: var(--teak-deep);
+}
+
+.static__hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 58%, #1b100a 0%, #0d0806 58%, #070504 100%);
+}
+
+.static__picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.static__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.static__hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 78% 68% at 50% 54%,
+      rgba(12, 8, 6, 0) 42%,
+      rgba(12, 8, 6, 0.45) 80%,
+      rgba(7, 5, 3, 0.85) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(7, 5, 3, 0.7) 0%,
+      rgba(7, 5, 3, 0) 34%,
+      rgba(7, 5, 3, 0) 76%,
+      rgba(7, 5, 3, 0.5) 100%
+    );
+}
+
+/* Chapter 02 in the static fallback: a full-screen still of the mandap */
+.static-mandap {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background: linear-gradient(to bottom, #1a0d09 0%, #0b0705 100%);
+}
+
+.static-mandap__picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.static-mandap__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.static-mandap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 82% 72% at 50% 48%,
+      rgba(12, 8, 6, 0) 42%,
+      rgba(7, 5, 3, 0.45) 84%,
+      rgba(7, 5, 3, 0.85) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(7, 5, 3, 0.4) 0%,
+      rgba(7, 5, 3, 0) 30%,
+      rgba(7, 5, 3, 0) 62%,
+      rgba(7, 5, 3, 0.78) 100%
+    );
+}
+
+.static-mandap .mandap-copy {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  z-index: 2;
+  opacity: 1;
+  margin: 0 auto calc(env(safe-area-inset-bottom, 0px) + clamp(32px, 8vh, 90px));
+}
+
+/* Chapter 03 in the static fallback: the floating photographs as one still */
+.static-gallery {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  background: linear-gradient(to bottom, #120b08 0%, #0b0705 100%);
+}
+
+.static-gallery__picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.static-gallery__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.static-gallery::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 5, 3, 0.8) 0%,
+    rgba(7, 5, 3, 0.4) 26%,
+    rgba(7, 5, 3, 0) 46%,
+    rgba(7, 5, 3, 0) 82%,
+    rgba(7, 5, 3, 0.5) 100%
+  );
+}
+
+.static-gallery .photos-copy {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  z-index: 2;
+  width: 100%;
+  opacity: 1;
+  margin: clamp(56px, 11vh, 120px) auto 0;
+}
+
+.static-gallery .media-note {
+  z-index: 2;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .static .brand__name {
+    animation: static-rise 1.4s var(--ease-cinema) both;
+  }
+  .static .brand__rule {
+    animation: static-fade 1.2s ease 0.5s both;
+  }
+  .static .brand__discipline {
+    animation: static-rise 1.4s var(--ease-cinema) 0.35s both;
+  }
+  .static .brand__tagline {
+    animation: static-rise 1.4s var(--ease-cinema) 0.7s both;
+  }
+}
+
+@keyframes static-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes static-fade {
+  from {
+    opacity: 0;
+    transform: scaleX(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Responsive adjustments ---------- */
+
+@media (max-height: 560px) {
+  .brand {
+    top: 18px;
+  }
+  .brand__name {
+    font-size: clamp(1.8rem, 8.5vh, 3.4rem);
+  }
+  .brand__rule {
+    margin: 8px auto;
+  }
+  .brand__tagline {
+    margin-top: 6px;
+  }
+  .cue {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+    gap: 6px;
+  }
+  .cue__line {
+    height: 20px;
+  }
+  .overlay__chapter {
+    top: 12px;
+  }
+  .mandap-copy {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  }
+  .mandap-copy__quote {
+    font-size: 0.98rem;
+    line-height: 1.22;
+  }
+  .mandap-copy__rule {
+    margin: 6px auto;
+  }
+  .mandap-copy__line {
+    font-size: 0.56rem;
+  }
+  .photos-copy {
+    top: 42px;
+  }
+  .photos-copy__title {
+    font-size: 0.95rem;
+  }
+  .photos-copy__line {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .photos-copy {
+    top: clamp(64px, 11vh, 100px);
+  }
+  .photos-copy__title {
+    font-size: clamp(1.02rem, 4.1vw, 1.32rem);
+    letter-spacing: 0.13em;
+    padding-left: 0.13em;
+  }
+  .photos-copy__line {
+    font-size: clamp(0.95rem, 3.6vw, 1.12rem);
+  }
+  .media-note {
+    right: 14px;
+    font-size: 0.48rem;
+    letter-spacing: 0.2em;
+  }
+  .mandap-copy {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(22px, 5.5vh, 54px));
+  }
+  .mandap-copy__quote {
+    font-size: clamp(1rem, 4.4vw, 1.38rem);
+    letter-spacing: 0.1em;
+  }
+  .mandap-copy__line {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand__name {
+    font-size: clamp(2rem, 10.4vw, 3rem);
+    letter-spacing: 0.11em;
+    padding-left: 0.11em;
+  }
+  .brand__discipline {
+    padding-left: 0.5em;
+    letter-spacing: 0.5em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cue__line {
+    animation: none;
+  }
+}

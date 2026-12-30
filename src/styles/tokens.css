@@ -1,0 +1,20 @@
+:root {
+  /* Muhurtham — The Golden Hour palette */
+  --teak: #120d0a;
+  --teak-deep: #0c0806;
+  --oxblood: #3e1418;
+  --gold: #c49a54;
+  --brass-pale: #e6c98f;
+  --flame: #f0a24a;
+  --marigold: #d9822b;
+  --ivory: #f3eadb;
+  --jasmine: #fbf7f0;
+  --espresso: #231a14;
+
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Times New Roman', serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-cinema: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --gutter: clamp(20px, 3.4vw, 48px);
+}
