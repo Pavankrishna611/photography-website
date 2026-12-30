@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Lightbox } from './Lightbox'
-import { PreWeddingTransition } from './PreWeddingTransition'
 import {
   preWeddingCategoryLabel,
   preWeddingCopy,
@@ -11,14 +10,9 @@ import {
 import type { PreWeddingPhoto } from '../content/prewedding'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
-/** Chapter 06 as a whole: the golden-hour doorway, then the photo story. */
+/** Chapter 06 — Pre-Wedding & Couple Stories. */
 export function PreWeddingChapter() {
-  return (
-    <>
-      <PreWeddingTransition />
-      <PreWedding />
-    </>
-  )
+  return <PreWedding />
 }
 
 function isWideScreen() {

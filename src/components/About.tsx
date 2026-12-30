@@ -1,19 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { AboutTransition } from './AboutTransition'
 import { Lightbox } from './Lightbox'
 import { aboutCopy, aboutPhilosophy, aboutVisuals } from '../content/about'
 import type { AboutVisual } from '../content/about'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
-/** Chapter 08 as a whole: the lamp-to-camera doorway, then the brand story. */
+/** Chapter 08 — About Justin Dev Photography. */
 export function AboutChapter() {
-  return (
-    <>
-      <AboutTransition />
-      <About />
-    </>
-  )
+  return <About />
 }
 
 function ZoomIcon() {
@@ -39,7 +33,7 @@ function ZoomIcon() {
  *
  * - Heading: BEHIND EVERY FRAME IS A STORY., revealed line by line.
  * - Brand story: JUSTIN DEV PHOTOGRAPHY, with no invented personal details.
- * - Editorial composition: seven placeholder visuals in a wide-screen grid
+ * - Editorial composition: two placeholder visuals in a wide-screen grid
  *   (single column on phones). Each opens in the full-screen viewer.
  * - Three philosophy principles: EMOTION FIRST, EVERY DETAIL MATTERS,
  *   MEMORIES THAT LAST.

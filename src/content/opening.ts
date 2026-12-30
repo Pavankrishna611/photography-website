@@ -8,7 +8,7 @@ export const opening = {
   tagline: 'Capturing Moments. Creating Memories.',
   cue: 'Scroll to experience',
   chapterLabel: '01',
-  chapterName: 'The First Lamp',
+  chapterName: 'The Mandap',
   /* Short card shown while the reflection fills the view (the transition). */
   nextChapter: {
     eyebrow: 'Chapter 02',

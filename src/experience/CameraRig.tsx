@@ -30,17 +30,9 @@ type Key = { p: number; pos: Vec3; tgt: Vec3; fov: number }
  * gallery heading rising over the warm doorway.
  */
 const DESKTOP_PATH: Key[] = [
-  { p: 0.0, pos: [0, 1.62, 4.0], tgt: [0, 0.86, 0], fov: 36 },
-  { p: 0.1, pos: [0, 1.5, 3.35], tgt: [0, 0.8, 0], fov: 35.6 },
-  { p: 0.2, pos: [0, 1.1, 2.7], tgt: [0, 0.55, 0], fov: 34.8 },
-  { p: 0.3, pos: [0, 0.58, 2.5], tgt: [0, -1.32, 0.05], fov: 33 },
-  { p: 0.36, pos: [0, 0.28, 1.3], tgt: [0, -0.5, 0.25], fov: 34.5 },
-  { p: 0.43, pos: [0, 1.0, -8.0], tgt: [0, 3.0, -30.5], fov: 38 },
-  { p: 0.5, pos: [0, 1.55, -10.4], tgt: [0, 3.15, -30.6], fov: 37.6 },
-  { p: 0.58, pos: [0, 2.0, -11.5], tgt: [0, 3.3, -31.2], fov: 35 },
-  { p: 0.62, pos: [0, 1.9, -12.8], tgt: [0, 2.4, -28.0], fov: 36 },
-  { p: 0.66, pos: [0, 1.68, -15.0], tgt: [0, 1.75, -25.8], fov: 37.5 },
-  { p: 0.7, pos: [0, 1.45, -17.4], tgt: [0, 1.45, -25.2], fov: 38.6 },
+  { p: 0.0, pos: [0, 1.42, -16.8], tgt: [0, 1.42, -25.2], fov: 39 },
+  { p: 0.55, pos: [0, 1.38, -17.4], tgt: [0, 1.42, -25.2], fov: 39 },
+  { p: 0.72, pos: [0, 1.34, -18.2], tgt: [0, 1.42, -25.2], fov: 39 },
   { p: 1.0, pos: [0, 1.3, -19.0], tgt: [0, 1.42, -25.2], fov: 39 },
   { p: 1.12, pos: [0, 1.37, -22.2], tgt: [0, 1.403, -25.4], fov: 39 },
   { p: 1.25, pos: [0, 1.4, -25.0], tgt: [0, 1.403, -25.4], fov: 39.5 },
@@ -48,22 +40,12 @@ const DESKTOP_PATH: Key[] = [
 ]
 
 /**
- * Portrait phones need a wider view to keep the whole mandap and the gallery
- * in frame. The first half (the lamp) is the same as desktop; the mandap and
- * gallery halves pull back and widen the lens.
+ * Portrait phones need a wider view to keep all floating photographs in frame.
  */
 const MOBILE_PATH: Key[] = [
-  DESKTOP_PATH[0],
-  DESKTOP_PATH[1],
-  DESKTOP_PATH[2],
-  DESKTOP_PATH[3],
-  DESKTOP_PATH[4],
-  { p: 0.43, pos: [0, 1.0, -2.2], tgt: [0, 3.1, -30], fov: 48 },
-  { p: 0.5, pos: [0, 1.7, -2.8], tgt: [0, 3.45, -30.5], fov: 52 },
-  { p: 0.58, pos: [0, 2.15, -2.8], tgt: [0, 3.58, -31], fov: 56 },
-  { p: 0.62, pos: [0, 2.05, -4.6], tgt: [0, 2.9, -29.5], fov: 54.5 },
-  { p: 0.66, pos: [0, 1.82, -8.0], tgt: [0, 2.0, -27.0], fov: 52 },
-  { p: 0.7, pos: [0, 1.55, -12.4], tgt: [0, 1.6, -25.4], fov: 50 },
+  { p: 0.0, pos: [0, 1.42, -13.8], tgt: [0, 1.5, -25.2], fov: 52 },
+  { p: 0.55, pos: [0, 1.4, -14.2], tgt: [0, 1.5, -25.2], fov: 52 },
+  { p: 0.72, pos: [0, 1.38, -14.8], tgt: [0, 1.5, -25.2], fov: 52 },
   { p: 1.0, pos: [0, 1.35, -15.5], tgt: [0, 1.5, -25.2], fov: 52 },
   { p: 1.12, pos: [0, 1.37, -19.8], tgt: [0, 1.403, -25.4], fov: 52 },
   { p: 1.25, pos: [0, 1.4, -25.0], tgt: [0, 1.403, -25.4], fov: 51 },

@@ -9,11 +9,6 @@
  * Files: /public/media/about/ (all stored locally)
  *   about-camera.jpg   — temporary placeholder (AI-generated image)
  *   about-lens.jpg     — temporary placeholder (AI-generated image)
- *   about-bts.jpg      — temporary placeholder (AI-generated image)
- *   about-moments.jpg  — placeholder, copy of /media/placeholder/couple-mandap.jpg
- *   about-candid.jpg   — placeholder, copy of /media/placeholder/candid.jpg
- *   about-ritual.jpg   — placeholder, copy of /media/placeholder/ritual.jpg
- *   about-details.jpg  — placeholder, copy of /media/placeholder/floral.jpg
  *
  * All copy and media live in this one file, so a future admin dashboard can
  * edit, replace or reorder content without touching code:
@@ -161,76 +156,6 @@ export const aboutVisuals: AboutVisual[] = [
       altNote,
     isPlaceholder: true,
     layout: place(8, 5, 76, '4 / 3'),
-  },
-  {
-    id: 'moments',
-    src: '/media/about/about-moments.jpg',
-    width: 1024,
-    height: 683,
-    kicker: 'The Celebration',
-    title: 'A Wedding Moment',
-    caption: 'A quiet second inside a grand celebration.',
-    alt:
-      'A bride in a deep maroon silk saree and a groom in a maroon sherwani stand together under a carved wooden mandap decorated with marigold garlands and brass lamps, in warm golden light.' +
-      altNote,
-    isPlaceholder: true,
-    layout: place(2, 5, 0, '3 / 2'),
-  },
-  {
-    id: 'candid',
-    src: '/media/about/about-candid.jpg',
-    width: 880,
-    height: 1184,
-    kicker: 'The Expressions',
-    title: 'Candid Joy',
-    caption: 'A real laugh, kept exactly as it happened.',
-    alt:
-      'A bride in a red silk saree and a groom in an ivory kurta laugh together under a flower-decorated canopy, lit by warm golden sunlight.' +
-      altNote,
-    isPlaceholder: true,
-    layout: place(7, 5, 96, '4 / 5'),
-  },
-  {
-    id: 'ritual',
-    src: '/media/about/about-ritual.jpg',
-    width: 1024,
-    height: 683,
-    kicker: 'The Rituals',
-    title: 'A Traditional Moment',
-    caption: 'Small rituals that carry a lifetime of meaning.',
-    alt:
-      'Close view of a couple’s henna-decorated hands during a traditional wedding ritual, one holding a small brass bowl above marigold flowers beside lit lamps.' +
-      altNote,
-    isPlaceholder: true,
-    layout: place(1, 5, 0, '3 / 2'),
-  },
-  {
-    id: 'details',
-    src: '/media/about/about-details.jpg',
-    width: 1024,
-    height: 683,
-    kicker: 'The Details',
-    title: 'Flowers & Brass',
-    caption: 'Marigold garlands, carved pillars and brass — the small touches that set the scene.',
-    alt:
-      'Marigold garlands draped over carved dark wooden pillars, with small brass lamps arranged on a dark shelf in warm light.' +
-      altNote,
-    isPlaceholder: true,
-    layout: place(7, 5, 110, '3 / 2'),
-  },
-  {
-    id: 'behind-scenes',
-    src: '/media/about/about-bts.jpg',
-    width: 1248,
-    height: 832,
-    kicker: 'Behind the Scenes',
-    title: 'The Making of a Frame',
-    caption: 'The calm work of finding the right light and the right second.',
-    alt:
-      'Behind the scenes of a wedding photoshoot: a photographer seen from over the shoulder holds a camera toward a bride and groom standing under a marigold-decorated mandap at golden hour.' +
-      altNote,
-    isPlaceholder: true,
-    layout: place(3, 8, 0, '3 / 2'),
   },
 ]
 

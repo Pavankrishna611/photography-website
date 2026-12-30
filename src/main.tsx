@@ -12,6 +12,7 @@ import '@fontsource/manrope/600.css'
 
 import './styles/tokens.css'
 import './styles/global.css'
+import './styles/frames.css'
 import './styles/portfolio.css'
 import './styles/films.css'
 import './styles/prewedding.css'

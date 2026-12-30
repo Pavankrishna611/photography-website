@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { OpeningOverlay } from './components/OpeningOverlay'
+import { FramesChapter } from './components/FramesChapter'
 import { Portfolio } from './components/Portfolio'
 import { FilmsChapter } from './components/Films'
 import { PreWeddingChapter } from './components/PreWedding'
@@ -80,6 +81,7 @@ export default function App() {
       </div>
       <OpeningOverlay />
       <div id="scroll-track" aria-hidden="true" />
+      <FramesChapter />
       <Portfolio />
       <FilmsChapter />
       <PreWeddingChapter />

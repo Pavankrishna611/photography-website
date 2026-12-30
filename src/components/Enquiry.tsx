@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, FormEvent } from 'react'
-import { EnquiryTransition } from './EnquiryTransition'
 import {
   buildWhatsAppLink,
   buildWhatsAppMessage,
@@ -17,14 +16,9 @@ import {
 import type { EnquiryDetails } from '../content/enquiry'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
-/** Chapter 09 as a whole: the lamp-lit doorway, then the enquiry chapter. */
+/** Chapter 09 — Enquiry & Booking. */
 export function EnquiryChapter() {
-  return (
-    <>
-      <EnquiryTransition />
-      <Enquiry />
-    </>
-  )
+  return <Enquiry />
 }
 
 type FieldKey = keyof EnquiryDetails

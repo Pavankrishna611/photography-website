@@ -2,7 +2,6 @@ import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useRef, use
 import type { CSSProperties, ReactNode } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ServicesTransition } from './ServicesTransition'
 import { LampFallback } from './LampFallback'
 import { LampGlyph } from './LampGlyph'
 import { photographyServices, servicesCopy } from '../content/services'
@@ -14,14 +13,9 @@ gsap.registerPlugin(ScrollTrigger)
 // The 3D seven-lamp scene loads only when it is needed (WebGL + motion allowed).
 const ServicesScene = lazy(() => import('../experience/ServicesScene'))
 
-/** Chapter 07 as a whole: the lamp-hall doorway, the heading, the seven lamps. */
+/** Chapter 07 — Photography Services: the heading and the seven lamps. */
 export function ServicesChapter() {
-  return (
-    <>
-      <ServicesTransition />
-      <Services />
-    </>
-  )
+  return <Services />
 }
 
 /** If the 3D scene fails to load, the HTML lamps take over. */

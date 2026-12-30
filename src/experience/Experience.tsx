@@ -1,14 +1,7 @@
 import { useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { CameraRig } from './CameraRig'
-import { Lighting } from './Lighting'
-import { MandapLighting } from './MandapLighting'
-import { Backdrop } from './objects/Backdrop'
-import { Deepam } from './objects/Deepam'
-import { Mandap } from './objects/Mandap'
-import { PhotoFrames } from './objects/PhotoFrames'
-import { Water } from './objects/Water'
+import { CourtyardDropScene } from './objects/CourtyardDropScene'
 
 /**
  * Watches the real frame rate after warm-up. If the device clearly cannot
@@ -47,9 +40,9 @@ type ExperienceProps = {
 }
 
 /**
- * One canvas, one frame loop, one continuous world:
- * the lamp at the origin, the mandap far ahead, and the floating
- * photographs rising from the same water in front of the mandap.
+ * Opening WebGL canvas: the temple pond courtyard, the gravity water drop,
+ * the camera plunge into the impact ripples, and the luminous white wavering
+ * veil that melts straight into Chapter 03 (FramesChapter).
  */
 export default function Experience({ tier, onSlow }: ExperienceProps) {
   const high = tier === 'high'
@@ -58,24 +51,15 @@ export default function Experience({ tier, onSlow }: ExperienceProps) {
     <Canvas
       dpr={[1, high ? 1.75 : 1.25]}
       gl={{ antialias: high, alpha: false, powerPreference: 'high-performance' }}
-      camera={{ fov: 36, near: 0.1, far: 160, position: [0, 1.62, 4.0] }}
-      shadows={high ? 'percentage' : false}
+      camera={{ fov: 39, near: 0.1, far: 100, position: [0, 0, 5] }}
+      shadows={false}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping
-        gl.toneMappingExposure = 1.05
+        gl.toneMappingExposure = 1.04
       }}
     >
       <color attach="background" args={['#0c0806']} />
-      <fog attach="fog" args={['#140b08', 22, 70]} />
-
-      <CameraRig />
-      <Backdrop />
-      <Lighting high={high} />
-      <Deepam high={high} />
-      <Mandap high={high} />
-      <MandapLighting high={high} />
-      <PhotoFrames />
-      <Water high={high} />
+      <CourtyardDropScene />
       <SlowWatch onSlow={onSlow} />
     </Canvas>
   )

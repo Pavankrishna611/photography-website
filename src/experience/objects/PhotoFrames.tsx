@@ -6,8 +6,8 @@ import { JOURNEY_END, journey, passProgress } from '../journey'
 
 /** Width of the antique-gold frame around each print, in metres. */
 const BORDER = 0.07
-/** Scroll progress at which image loading starts (while approaching the mandap). */
-const LOAD_FROM = 0.7
+/** Scroll progress at which image loading starts (well before the ripple opens Chapter 03). */
+const LOAD_FROM = 0.16
 
 const vertexShader = /* glsl */ `
   varying vec2 vUv;
@@ -73,6 +73,47 @@ const fragmentShader = /* glsl */ `
     float worldY = uCenterY + (vUv.y - 0.5) * uHeight;
     float above = smoothstep(0.0, 0.2, worldY);
     float alpha = above * uOpacity;
+
+    gl_FragColor = vec4(col, alpha);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }
+`
+
+/**
+ * Mirrored pond reflection directly underneath each floating photograph.
+ * Softly ripples horizontally in sync with the evening pond water and fades
+ * downward into the dark lotus pool of the courtyard image.
+ */
+const reflectionFragmentShader = /* glsl */ `
+  precision highp float;
+  uniform sampler2D uMap;
+  uniform float uHasMap;
+  uniform float uOpacity;
+  uniform float uTime;
+  uniform float uImageAspect;
+  uniform float uPlaneAspect;
+  varying vec2 vUv;
+
+  void main() {
+    // Flip Y for mirror reflection directly beneath the print.
+    vec2 rUv = vec2(vUv.x, 1.0 - vUv.y);
+    float dist = 1.0 - vUv.y; // 0 right at the frame bottom, 1 deeper in the pond.
+
+    // Gentle dual-octave liquid wavering.
+    float wave = sin(rUv.y * 56.0 + uTime * 1.45) * 0.012
+               + sin(rUv.x * 24.0 - rUv.y * 34.0 + uTime * 1.05) * 0.007;
+    rUv.x += wave * (0.4 + 1.4 * dist);
+
+    // Cover fit matching the main print.
+    vec2 p = rUv - 0.5;
+    if (uPlaneAspect > uImageAspect) p.y *= uImageAspect / uPlaneAspect;
+    else p.x *= uPlaneAspect / uImageAspect;
+    vec2 uv = clamp(p + 0.5, 0.001, 0.999);
+
+    vec3 col = texture2D(uMap, uv).rgb * vec3(0.76, 0.66, 0.54);
+    float falloff = smoothstep(0.95, 0.0, dist);
+    float alpha = falloff * uOpacity * uHasMap * 0.36;
 
     gl_FragColor = vec4(col, alpha);
     #include <tonemapping_fragment>
@@ -151,6 +192,31 @@ export function PhotoFrames() {
     return map
   }, [items])
 
+  // Subtle mirrored pond reflection material per print.
+  const reflMaterials = useMemo(() => {
+    const map = new Map<string, THREE.ShaderMaterial>()
+    for (const item of items) {
+      map.set(
+        item.id,
+        new THREE.ShaderMaterial({
+          vertexShader,
+          fragmentShader: reflectionFragmentShader,
+          uniforms: {
+            uMap: { value: null },
+            uHasMap: { value: 0 },
+            uOpacity: { value: 0 },
+            uTime: { value: 0 },
+            uImageAspect: { value: item.width / item.height },
+            uPlaneAspect: { value: item.size[0] / item.size[1] },
+          },
+          transparent: true,
+          depthWrite: false,
+        }),
+      )
+    }
+    return map
+  }, [items])
+
   const borderMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
@@ -219,6 +285,7 @@ export function PhotoFrames() {
     [],
   )
   useEffect(() => () => materials.forEach((m) => m.dispose()), [materials])
+  useEffect(() => () => reflMaterials.forEach((m) => m.dispose()), [reflMaterials])
   useEffect(
     () => () => {
       unitPlane.dispose()
@@ -237,10 +304,13 @@ export function PhotoFrames() {
     for (const item of items) {
       const group = groupsRef.current.get(item.id)
       const material = materials.get(item.id)
+      const reflMaterial = reflMaterials.get(item.id)
       if (!group || !material) continue
 
-      // Emergence: 0 = hidden under the water, 1 = fully risen and floating.
-      const e = THREE.MathUtils.smoothstep(p, item.emergeAt, item.emergeAt + 0.05)
+      // Emergence timed right after the water drop ripples open Chapter 03.
+      // Shifts the original 0.79–0.86 emergence window earlier to p = 0.62–0.73.
+      const emergeStart = item.emergeAt - 0.17
+      const e = THREE.MathUtils.smoothstep(p, emergeStart, emergeStart + 0.08)
       if (e <= 0.001 || pass > 0.72) {
         group.visible = false
         continue
@@ -254,6 +324,12 @@ export function PhotoFrames() {
       }
       u.uHasMap.value = texture ? 1 : 0
       u.uFailed.value = !texture && failedRef.current[item.id] ? 1 : 0
+
+      if (reflMaterial) {
+        const ru = reflMaterial.uniforms
+        if (texture && ru.uMap.value !== texture) ru.uMap.value = texture
+        ru.uHasMap.value = texture ? 1 : 0
+      }
 
       const h = item.size[1]
       const startY = -h * 0.5 - 0.55
@@ -290,6 +366,11 @@ export function PhotoFrames() {
       u.uOpacity.value = opacity
       u.uTime.value = t
       u.uCenterY.value = y
+
+      if (reflMaterial) {
+        reflMaterial.uniforms.uOpacity.value = opacity
+        reflMaterial.uniforms.uTime.value = t
+      }
     }
   })
 
@@ -316,6 +397,14 @@ export function PhotoFrames() {
             geometry={unitPlane}
             material={materials.get(item.id)}
             scale={[item.size[0], item.size[1], 1]}
+            frustumCulled={false}
+          />
+          {/* Subtle ripple-wavering pond reflection beneath the frame */}
+          <mesh
+            geometry={unitPlane}
+            material={reflMaterials.get(item.id)}
+            position={[0, -item.size[1] * 0.94, -0.02]}
+            scale={[item.size[0] * 0.96, item.size[1] * 0.72, 1]}
             frustumCulled={false}
           />
         </group>
