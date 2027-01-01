@@ -15,6 +15,8 @@ import {
 } from '../content/enquiry'
 import type { EnquiryDetails } from '../content/enquiry'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import FoldText from './FoldText'
+import SpotlightCard from './SpotlightCard'
 
 /** Chapter 09 — Enquiry & Booking. */
 export function EnquiryChapter() {
@@ -291,27 +293,49 @@ function Enquiry() {
     <section className="enq" id="enquiry" aria-labelledby="enq-title" ref={rootRef}>
       {/* 1. Section introduction */}
       <header className="enq-intro">
-        <span className="enq-intro__light" aria-hidden="true" />
         <div className="enq-intro__inner">
-          <p className="enq-intro__eyebrow enq-fade" data-reveal>
-            <span className="enq-intro__eyebrow-line" aria-hidden="true" />
-            <span>{enquiryCopy.eyebrow}</span>
-            <span className="enq-intro__eyebrow-line" aria-hidden="true" />
-          </p>
-
           <h2 id="enq-title" className="enq-intro__title">
-            <span className="enq-intro__mask" data-reveal>
-              <span className="enq-intro__line" style={{ '--d': '140ms' } as CSSProperties}>
-                {enquiryCopy.titleLines[0]}
-              </span>
+            <span className="enq-intro__line-fold">
+              <FoldText
+                text={enquiryCopy.titleLines[0]}
+                foldStyle="paper"
+                splitBy="char"
+                hinge="top"
+                trigger="scroll"
+                foldAngle={92}
+                duration={0.65}
+                stagger={0.04}
+                staggerFrom="start"
+                ease="power3.out"
+                hoverRefold={true}
+                refoldRadius={140}
+                refoldAngle={45}
+                perspective={700}
+                creaseShading={0.55}
+                fontSize="inherit"
+                fontWeight="inherit"
+              />
             </span>{' '}
-            <span className="enq-intro__mask" data-reveal>
-              <span
-                className="enq-intro__line enq-intro__line--gold"
-                style={{ '--d': '300ms' } as CSSProperties}
-              >
-                {enquiryCopy.titleLines[1]}
-              </span>
+            <span className="enq-intro__line-fold enq-intro__line--gold">
+              <FoldText
+                text={enquiryCopy.titleLines[1]}
+                foldStyle="paper"
+                splitBy="char"
+                hinge="top"
+                trigger="scroll"
+                foldAngle={92}
+                duration={0.65}
+                stagger={0.04}
+                staggerFrom="start"
+                ease="power3.out"
+                hoverRefold={true}
+                refoldRadius={140}
+                refoldAngle={45}
+                perspective={700}
+                creaseShading={0.55}
+                fontSize="inherit"
+                fontWeight="inherit"
+              />
             </span>
           </h2>
 
@@ -322,12 +346,26 @@ function Enquiry() {
             aria-hidden="true"
           />
 
-          <p
-            className="enq-intro__support enq-fade"
-            style={{ '--d': '560ms' } as CSSProperties}
-            data-reveal
-          >
-            {enquiryCopy.support}
+          <p className="enq-intro__support">
+            <FoldText
+              text={enquiryCopy.support}
+              foldStyle="paper"
+              splitBy="word"
+              hinge="top"
+              trigger="scroll"
+              foldAngle={92}
+              duration={0.65}
+              stagger={0.045}
+              staggerFrom="start"
+              ease="power3.out"
+              hoverRefold={true}
+              refoldRadius={140}
+              refoldAngle={45}
+              perspective={700}
+              creaseShading={0.55}
+              fontSize="inherit"
+              fontWeight="inherit"
+            />
           </p>
         </div>
       </header>
@@ -337,6 +375,20 @@ function Enquiry() {
         <div className="enq-body__inner">
           {/* ---------- Form / confirmation column ---------- */}
           <div className="enq-main" data-reveal>
+            <SpotlightCard
+              className="enq-spot enq-spot--form"
+              theme="dark"
+              spotlightColor="#e6c98f"
+              intensity={0.14}
+              spotlightSize={320}
+              softness={0.72}
+              shape="circle"
+              borderGlow={0.72}
+              proximity={90}
+              smoothing={0.3}
+              grain={0.05}
+              flare
+            >
             {!prepared && (
               <form
                 ref={formRef}
@@ -643,49 +695,80 @@ function Enquiry() {
                 )}
               </div>
             )}
+            </SpotlightCard>
           </div>
 
           {/* ---------- Contact + WhatsApp column ---------- */}
           <aside className="enq-aside">
-            <section className="enq-card enq-contact" aria-labelledby="enq-contact-name" data-reveal>
-              <p className="enq-card__kicker">
-                <i aria-hidden="true" />
-                {enquiryCopy.contactKicker}
-              </p>
-              <h3 id="enq-contact-name" className="enq-contact__name">
-                {enquiryContact.brandName}
-              </h3>
-              <span className="enq-contact__rule" aria-hidden="true" />
-              <dl className="enq-contact__list">
-                <div>
-                  <dt>{enquiryCopy.contactLabels.location}</dt>
-                  <dd>{enquiryContact.location}</dd>
-                </div>
-                <div>
-                  <dt>{enquiryCopy.contactLabels.coverage}</dt>
-                  <dd>{enquiryContact.coverage}</dd>
-                </div>
-              </dl>
+            <section className="enq-card-wrap" aria-labelledby="enq-contact-name" data-reveal>
+              <SpotlightCard
+                className="enq-spot enq-card enq-contact"
+                theme="dark"
+                spotlightColor="#e6c98f"
+                intensity={0.18}
+                spotlightSize={260}
+                softness={0.7}
+                shape="circle"
+                borderGlow={0.75}
+                proximity={90}
+                smoothing={0.3}
+                grain={0.05}
+                flare
+              >
+                <p className="enq-card__kicker">
+                  <i aria-hidden="true" />
+                  {enquiryCopy.contactKicker}
+                </p>
+                <h3 id="enq-contact-name" className="enq-contact__name">
+                  {enquiryContact.brandName}
+                </h3>
+                <span className="enq-contact__rule" aria-hidden="true" />
+                <dl className="enq-contact__list">
+                  <div>
+                    <dt>{enquiryCopy.contactLabels.location}</dt>
+                    <dd>{enquiryContact.location}</dd>
+                  </div>
+                  <div>
+                    <dt>{enquiryCopy.contactLabels.coverage}</dt>
+                    <dd>{enquiryContact.coverage}</dd>
+                  </div>
+                </dl>
+              </SpotlightCard>
             </section>
 
-            <section className="enq-card enq-wa" aria-labelledby="enq-wa-title" data-reveal>
-              <p className="enq-card__kicker">
-                <i aria-hidden="true" />
-                {enquiryCopy.whatsappKicker}
-              </p>
-              <h3 id="enq-wa-title" className="enq-wa__title">
-                {enquiryCopy.whatsappTitle}
-              </h3>
-              <p className="enq-wa__line">{enquiryCopy.whatsappLine}</p>
-              {waButton('enq-wa-pending-aside')}
-              {waNumberMissing && (
-                <p className="enq-wa__note" id="enq-wa-pending-aside">
-                  {enquiryCopy.whatsappPendingNote}
-                  <span className="enq-wa__placeholder">
-                    {enquiryCopy.whatsappPlaceholderLabel}: {enquiryContact.whatsappNumber}
-                  </span>
+            <section className="enq-card-wrap" aria-labelledby="enq-wa-title" data-reveal>
+              <SpotlightCard
+                className="enq-spot enq-card enq-wa"
+                theme="dark"
+                spotlightColor="#e6c98f"
+                intensity={0.18}
+                spotlightSize={260}
+                softness={0.7}
+                shape="circle"
+                borderGlow={0.75}
+                proximity={90}
+                smoothing={0.3}
+                grain={0.05}
+                flare
+              >
+                <p className="enq-card__kicker">
+                  <i aria-hidden="true" />
+                  {enquiryCopy.whatsappKicker}
                 </p>
-              )}
+                <h3 id="enq-wa-title" className="enq-wa__title">
+                  {enquiryCopy.whatsappTitle}
+                </h3>
+                <p className="enq-wa__line">{enquiryCopy.whatsappLine}</p>
+                {waButton('enq-wa-pending-aside')}
+                {waNumberMissing && (
+                  <p className="enq-wa__note" id="enq-wa-pending-aside">
+                    {enquiryCopy.whatsappPendingNote}
+                    <span className="enq-wa__placeholder">
+                      {enquiryCopy.whatsappPlaceholderLabel}: {enquiryContact.whatsappNumber}
+                    </span>
+                  </p>
+                )}
+              </SpotlightCard>
             </section>
           </aside>
         </div>

@@ -223,7 +223,8 @@
   z-index: 4;
   isolation: isolate;
   color: var(--ivory);
-  background: #0c0806;
+  /* Transparent so both Photography Services and the Seven Lamps page share the exact same canvas. */
+  background: transparent;
 }
 
 /* ---------- Heading ---------- */
@@ -400,7 +401,7 @@
 .svc-lamps {
   max-width: 1360px;
   margin: 0 auto;
-  padding: clamp(24px, 4.4vh, 48px) var(--gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(64px, 10vh, 120px));
+  padding: clamp(24px, 4vh, 44px) var(--gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(64px, 10vh, 110px));
 }
 
 .svc-lamps__head {

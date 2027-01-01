@@ -270,7 +270,7 @@
   z-index: 4;
   isolation: isolate;
   color: var(--ivory);
-  background: #0c0806;
+  background: transparent;
 }
 
 /* Shared scroll reveal: fade up. */
@@ -302,9 +302,9 @@
   padding: clamp(120px, 22vh, 230px) var(--gutter) clamp(84px, 13vh, 140px);
   text-align: center;
   background:
-    radial-gradient(ellipse 52% 34% at 50% 0%, rgba(240, 162, 74, 0.32) 0%, rgba(140, 58, 28, 0.18) 40%, rgba(12, 8, 6, 0) 72%),
-    radial-gradient(ellipse 62% 48% at 50% 30%, rgba(120, 40, 24, 0.34) 0%, rgba(62, 20, 24, 0.18) 46%, rgba(12, 8, 6, 0) 76%),
-    linear-gradient(to bottom, #0c0806 0%, #150b08 34%, #1d0d0a 58%, #120a08 84%, #0c0806 100%);
+    radial-gradient(ellipse 56% 36% at 50% 24%, rgba(240, 162, 74, 0.22) 0%, rgba(140, 58, 28, 0.14) 42%, rgba(12, 8, 6, 0) 76%),
+    radial-gradient(ellipse 62% 48% at 50% 44%, rgba(120, 40, 24, 0.28) 0%, rgba(62, 20, 24, 0.14) 48%, rgba(12, 8, 6, 0) 78%),
+    linear-gradient(to bottom, #0c0806 0%, #140a08 42%, #180c09 70%, #0c0806 100%);
 }
 
 .abt-intro__light {
@@ -426,9 +426,8 @@
   position: relative;
   padding: clamp(64px, 11vh, 130px) var(--gutter) clamp(60px, 10vh, 120px);
   background:
-    radial-gradient(ellipse 55% 42% at 84% 8%, rgba(62, 20, 24, 0.5) 0%, rgba(62, 20, 24, 0) 70%),
-    radial-gradient(ellipse 42% 36% at 6% 90%, rgba(196, 154, 84, 0.08) 0%, rgba(196, 154, 84, 0) 70%),
-    #0d0806;
+    radial-gradient(ellipse 52% 38% at 80% 48%, rgba(62, 20, 24, 0.28) 0%, rgba(62, 20, 24, 0) 72%),
+    radial-gradient(ellipse 42% 32% at 14% 62%, rgba(196, 154, 84, 0.06) 0%, rgba(196, 154, 84, 0) 70%);
 }
 
 .abt-brand__inner {
@@ -507,10 +506,8 @@
   position: relative;
   padding: clamp(70px, 12vh, 140px) var(--gutter) clamp(50px, 8vh, 96px);
   background:
-    radial-gradient(ellipse 60% 34% at 12% 8%, rgba(62, 20, 24, 0.55) 0%, rgba(62, 20, 24, 0) 70%),
-    radial-gradient(ellipse 50% 30% at 90% 46%, rgba(196, 154, 84, 0.09) 0%, rgba(196, 154, 84, 0) 70%),
-    radial-gradient(ellipse 56% 30% at 26% 94%, rgba(62, 20, 24, 0.42) 0%, rgba(62, 20, 24, 0) 70%),
-    #0b0705;
+    radial-gradient(ellipse 56% 32% at 18% 32%, rgba(62, 20, 24, 0.28) 0%, rgba(62, 20, 24, 0) 70%),
+    radial-gradient(ellipse 48% 28% at 84% 58%, rgba(196, 154, 84, 0.06) 0%, rgba(196, 154, 84, 0) 70%);
 }
 
 .abt-story__head {
@@ -824,8 +821,7 @@
   padding: clamp(84px, 14vh, 160px) var(--gutter);
   text-align: center;
   background:
-    radial-gradient(ellipse 58% 46% at 50% 16%, rgba(120, 40, 24, 0.42) 0%, rgba(62, 20, 24, 0.22) 46%, rgba(12, 8, 6, 0) 76%),
-    linear-gradient(to bottom, #0c0806 0%, #190c09 30%, #22100c 56%, #120a08 82%, #0c0806 100%);
+    radial-gradient(ellipse 58% 42% at 50% 48%, rgba(120, 40, 24, 0.24) 0%, rgba(62, 20, 24, 0.12) 48%, rgba(12, 8, 6, 0) 74%);
 }
 
 .abt-philosophy__head {
@@ -870,16 +866,23 @@
 
 .abt-principle {
   position: relative;
-  overflow: hidden;
-  padding: clamp(24px, 3vw, 40px) clamp(20px, 2.4vw, 34px) clamp(26px, 3.2vw, 44px);
-  border: 1px solid rgba(196, 154, 84, 0.22);
-  background:
-    linear-gradient(to bottom, rgba(196, 154, 84, 0.07) 0%, rgba(196, 154, 84, 0) 42%),
-    #0f0907;
-  box-shadow: 0 40px 90px -56px rgba(0, 0, 0, 0.9);
+  display: flex;
 }
 
-.abt-principle::before {
+.abt-principle__spot {
+  --spotlight-card-surface: #0f0907;
+  --spotlight-card-border: rgba(196, 154, 84, 0.24);
+  --spotlight-card-shadow: 0 40px 90px -56px rgba(0, 0, 0, 0.9);
+  position: relative;
+  width: 100%;
+  border-radius: 0;
+  padding: clamp(24px, 3vw, 40px) clamp(20px, 2.4vw, 34px) clamp(26px, 3.2vw, 44px);
+  background:
+    linear-gradient(to bottom, rgba(196, 154, 84, 0.07) 0%, rgba(196, 154, 84, 0) 42%),
+    var(--spotlight-card-surface);
+}
+
+.abt-principle__spot::before {
   content: '';
   position: absolute;
   left: 0;
@@ -888,6 +891,8 @@
   height: 1px;
   background: linear-gradient(to right, rgba(196, 154, 84, 0), var(--gold) 50%, rgba(196, 154, 84, 0));
   opacity: 0.7;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .abt-principle__num {
@@ -927,9 +932,8 @@
   position: relative;
   padding: clamp(72px, 12vh, 140px) var(--gutter);
   background:
-    radial-gradient(ellipse 46% 50% at 22% 50%, rgba(196, 154, 84, 0.07) 0%, rgba(196, 154, 84, 0) 70%),
-    radial-gradient(ellipse 50% 40% at 88% 84%, rgba(62, 20, 24, 0.46) 0%, rgba(62, 20, 24, 0) 70%),
-    #0c0806;
+    radial-gradient(ellipse 46% 42% at 24% 50%, rgba(196, 154, 84, 0.06) 0%, rgba(196, 154, 84, 0) 70%),
+    radial-gradient(ellipse 46% 36% at 80% 58%, rgba(62, 20, 24, 0.26) 0%, rgba(62, 20, 24, 0) 70%);
 }
 
 .abt-place__inner {
@@ -1049,28 +1053,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(90px, 15vh, 170px) var(--gutter) clamp(100px, 16vh, 180px);
+  padding: clamp(90px, 14vh, 150px) var(--gutter) clamp(44px, 7vh, 72px);
   text-align: center;
-  background:
-    radial-gradient(
-      ellipse 74% 64% at 50% 112%,
-      rgba(224, 133, 56, 0.4) 0%,
-      rgba(110, 48, 24, 0.28) 40%,
-      rgba(11, 7, 5, 0) 74%
-    ),
-    linear-gradient(to bottom, #0c0806 0%, #140a08 60%, #1e0e09 100%);
+  background: transparent;
 }
 
 .abt-next__glow {
-  position: absolute;
-  left: 50%;
-  bottom: -120px;
-  width: min(900px, 130vw);
-  height: 320px;
-  transform: translateX(-50%);
-  pointer-events: none;
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 208, 138, 0.24), rgba(240, 162, 74, 0) 70%);
-  filter: blur(8px);
+  display: none;
 }
 
 .abt-next__rule {
@@ -1104,11 +1093,8 @@
   line-height: 1.06;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  /* Solid antique-gold tone so 3D FoldText panels keep their crisp crease shading. */
   color: var(--brass-pale);
-  background: linear-gradient(180deg, #fbf1e0 0%, #e8c98f 52%, #c49a54 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
   text-wrap: balance;
 }
 

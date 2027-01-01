@@ -46,6 +46,40 @@ body {
   width: 100%;
 }
 
+/* One shared, uninterrupted cinematic canvas flowing behind Chapters 03–09
+   so zero horizontal seams appear between consecutive sections. Positioned
+   right after #scroll-track (340svh) so the opening WebGL stage stays clear. */
+.opening::after {
+  content: '';
+  position: absolute;
+  top: 340vh;
+  top: 340svh;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-color: #0b0705;
+  background-image:
+    radial-gradient(ellipse 90% 18% at 18% 8%, rgba(74, 24, 22, 0.36) 0%, rgba(11, 7, 5, 0) 70%),
+    radial-gradient(ellipse 86% 16% at 82% 24%, rgba(132, 58, 28, 0.22) 0%, rgba(11, 7, 5, 0) 72%),
+    radial-gradient(ellipse 92% 18% at 28% 42%, rgba(76, 26, 22, 0.34) 0%, rgba(11, 7, 5, 0) 72%),
+    radial-gradient(ellipse 84% 16% at 74% 58%, rgba(142, 66, 30, 0.24) 0%, rgba(11, 7, 5, 0) 72%),
+    radial-gradient(ellipse 90% 18% at 24% 76%, rgba(84, 28, 24, 0.34) 0%, rgba(11, 7, 5, 0) 72%),
+    radial-gradient(ellipse 82% 14% at 68% 92%, rgba(134, 58, 26, 0.24) 0%, rgba(11, 7, 5, 0) 72%),
+    linear-gradient(
+      to bottom,
+      #0b0705 0%,
+      #100907 14%,
+      #0d0806 28%,
+      #130a08 42%,
+      #110907 58%,
+      #160c09 72%,
+      #120907 86%,
+      #0c0705 100%
+    );
+}
+
 .stage {
   position: fixed;
   inset: 0;
@@ -646,7 +680,23 @@ body {
 
 .static {
   position: relative;
-  background: var(--teak-deep);
+  background-color: #0b0705;
+  background-image:
+    radial-gradient(ellipse 90% 18% at 18% 12%, rgba(74, 24, 22, 0.34) 0%, rgba(11, 7, 5, 0) 70%),
+    radial-gradient(ellipse 86% 16% at 82% 30%, rgba(132, 58, 28, 0.22) 0%, rgba(11, 7, 5, 0) 72%),
+    radial-gradient(ellipse 92% 18% at 28% 50%, rgba(76, 26, 22, 0.34) 0%, rgba(11, 7, 5, 0) 72%),
+    radial-gradient(ellipse 84% 16% at 74% 68%, rgba(142, 66, 30, 0.24) 0%, rgba(11, 7, 5, 0) 72%),
+    radial-gradient(ellipse 88% 16% at 50% 90%, rgba(124, 52, 24, 0.24) 0%, rgba(11, 7, 5, 0) 72%),
+    linear-gradient(
+      to bottom,
+      #0b0705 0%,
+      #100907 16%,
+      #0d0806 34%,
+      #130a08 52%,
+      #160c09 72%,
+      #120907 86%,
+      #0c0705 100%
+    );
 }
 
 .static__hero {

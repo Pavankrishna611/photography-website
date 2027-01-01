@@ -36,7 +36,7 @@ export function StaticHero() {
       {/* Chapter 04 — the portfolio works as normal HTML in every mode. */}
       <Portfolio />
 
-      {/* Chapter 05 — the cinema doorway and the films work in every mode. */}
+      {/* Chapter 05 — the films work in every mode. */}
       <FilmsChapter />
 
       {/* Chapter 06 — the pre-wedding story works in every mode. */}

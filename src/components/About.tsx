@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Lightbox } from './Lightbox'
+import SpotlightCard from './SpotlightCard'
+import FoldText from './FoldText'
 import { aboutCopy, aboutPhilosophy, aboutVisuals } from '../content/about'
 import type { AboutVisual } from '../content/about'
 import { useReducedMotion } from '../hooks/useReducedMotion'
@@ -156,51 +158,8 @@ function About() {
   }
 
   return (
-    <section className="abt" id="about" aria-labelledby="abt-title" ref={rootRef}>
-      {/* 1. Section introduction */}
-      <header className="abt-intro">
-        <span className="abt-intro__light" aria-hidden="true" />
-        <div className="abt-intro__inner">
-          <p className="abt-intro__eyebrow abt-fade" data-reveal>
-            <span className="abt-intro__eyebrow-line" aria-hidden="true" />
-            <span>{aboutCopy.eyebrow}</span>
-            <span className="abt-intro__eyebrow-line" aria-hidden="true" />
-          </p>
-
-          <h2 id="abt-title" className="abt-intro__title">
-            <span className="abt-intro__mask" data-reveal>
-              <span className="abt-intro__line" style={{ '--d': '140ms' } as CSSProperties}>
-                {aboutCopy.titleLines[0]}
-              </span>
-            </span>{' '}
-            <span className="abt-intro__mask" data-reveal>
-              <span
-                className="abt-intro__line abt-intro__line--gold"
-                style={{ '--d': '300ms' } as CSSProperties}
-              >
-                {aboutCopy.titleLines[1]}
-              </span>
-            </span>
-          </h2>
-
-          <span
-            className="abt-intro__rule abt-fade"
-            style={{ '--d': '460ms' } as CSSProperties}
-            data-reveal
-            aria-hidden="true"
-          />
-
-          <p
-            className="abt-intro__support abt-fade"
-            style={{ '--d': '560ms' } as CSSProperties}
-            data-reveal
-          >
-            {aboutCopy.support}
-          </p>
-        </div>
-      </header>
-
-      {/* 2. Brand story */}
+    <section className="abt" id="about" aria-label={aboutCopy.chapterName} ref={rootRef}>
+      {/* Brand story */}
       <section className="abt-brand" aria-labelledby="abt-brand-name">
         <div className="abt-brand__inner">
           <div className="abt-brand__head">
@@ -287,11 +246,26 @@ function About() {
               style={{ '--d': `${i * 130}ms` } as CSSProperties}
               data-reveal
             >
-              <span className="abt-principle__num" aria-hidden="true">
-                {item.numeral}
-              </span>
-              <h3 className="abt-principle__title">{item.title}</h3>
-              <p className="abt-principle__text">{item.text}</p>
+              <SpotlightCard
+                className="abt-principle__spot"
+                theme="dark"
+                spotlightColor="#e6c98f"
+                intensity={0.18}
+                spotlightSize={260}
+                softness={0.7}
+                shape="circle"
+                borderGlow={0.75}
+                proximity={90}
+                smoothing={0.3}
+                grain={0.06}
+                flare
+              >
+                <span className="abt-principle__num" aria-hidden="true">
+                  {item.numeral}
+                </span>
+                <h3 className="abt-principle__title">{item.title}</h3>
+                <p className="abt-principle__text">{item.text}</p>
+              </SpotlightCard>
             </li>
           ))}
         </ol>
@@ -410,35 +384,50 @@ function About() {
         </div>
       </section>
 
-      {/* 6. Closing transition toward Enquiry & Booking */}
+      {/* 6. Closing sentences flowing one after another with FoldText on scroll */}
       <section className="abt-next" aria-label={aboutCopy.next.eyebrow}>
-        <div className="abt-next__glow" aria-hidden="true" />
         <span className="abt-next__rule abt-fade" data-reveal aria-hidden="true" />
-        <p className="abt-next__eyebrow abt-fade" data-reveal>
-          {aboutCopy.next.eyebrow}
-        </p>
-        <h2
-          className="abt-next__title abt-fade"
-          style={{ '--d': '160ms' } as CSSProperties}
-          data-reveal
-        >
-          {aboutCopy.next.title}
+        <h2 className="abt-next__title">
+          <FoldText
+            text={aboutCopy.next.title}
+            foldStyle="paper"
+            splitBy="char"
+            hinge="top"
+            trigger="scroll"
+            foldAngle={92}
+            duration={0.65}
+            stagger={0.03}
+            staggerFrom="start"
+            ease="power3.out"
+            hoverRefold={true}
+            refoldRadius={140}
+            refoldAngle={45}
+            perspective={700}
+            creaseShading={0.55}
+            fontSize="inherit"
+            fontWeight="inherit"
+          />
         </h2>
-        <p
-          className="abt-next__line abt-fade"
-          style={{ '--d': '300ms' } as CSSProperties}
-          data-reveal
-        >
-          {aboutCopy.next.line}
-        </p>
-        <p
-          className="abt-next__hint abt-fade"
-          style={{ '--d': '460ms' } as CSSProperties}
-          data-reveal
-          aria-hidden="true"
-        >
-          <span>{aboutCopy.next.hint}</span>
-          <i className="abt-next__hint-line" />
+        <p className="abt-next__line">
+          <FoldText
+            text={aboutCopy.next.line}
+            foldStyle="paper"
+            splitBy="word"
+            hinge="top"
+            trigger="scroll"
+            foldAngle={92}
+            duration={0.65}
+            stagger={0.045}
+            staggerFrom="start"
+            ease="power3.out"
+            hoverRefold={true}
+            refoldRadius={140}
+            refoldAngle={45}
+            perspective={700}
+            creaseShading={0.55}
+            fontSize="inherit"
+            fontWeight="inherit"
+          />
         </p>
       </section>
 

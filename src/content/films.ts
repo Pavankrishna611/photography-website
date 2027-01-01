@@ -59,6 +59,8 @@ export type Film = {
   isPlaceholder: boolean
   /** Optional WebVTT captions URL. */
   captionsSrc?: string | null
+  /** Optional YouTube URL for this film (shown as a button below the main player). */
+  youtubeUrl?: string
 }
 
 export type FilmCategory = {
@@ -97,6 +99,10 @@ export const filmsCopy = {
   placeholderMark: 'Placeholder',
   placeholderMeta: 'Placeholder film',
   viewerMark: 'Placeholder film — not client work',
+  youtubeLabel: 'Watch on YouTube',
+  youtubeFallbackNote: 'Sample link — replace with real YouTube URL in src/content/films.ts',
+  /** Replace with the real YouTube channel URL (or set `youtubeUrl` on each film). */
+  youtubeFallbackUrl: 'https://www.youtube.com/',
   note: 'Placeholder films — temporary media, not client work',
 } as const
 

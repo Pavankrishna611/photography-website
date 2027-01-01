@@ -1,5 +1,5 @@
 import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { LampFallback } from './LampFallback'
@@ -203,53 +203,7 @@ function Services() {
   )
 
   return (
-    <section className="svc" id="services" aria-labelledby="svc-title" ref={rootRef}>
-      {/* Heading */}
-      <header className="svc-intro">
-        <span className="svc-intro__light" aria-hidden="true" />
-        <div className="svc-intro__inner">
-          <p className="svc-intro__eyebrow svc-reveal">
-            <span className="svc-intro__eyebrow-line" aria-hidden="true" />
-            <span>{servicesCopy.eyebrow}</span>
-            <span className="svc-intro__eyebrow-line" aria-hidden="true" />
-          </p>
-
-          <h2 id="svc-title" className="svc-intro__title">
-            <span className="svc-intro__title-line svc-reveal" data-delay="120">
-              {servicesCopy.titleLines[0]}
-            </span>{' '}
-            <span className="svc-intro__title-line svc-reveal" data-delay="240">
-              {servicesCopy.titleLines[1]}
-            </span>{' '}
-            <span
-              className="svc-intro__title-line svc-intro__title-line--gold svc-reveal"
-              data-delay="360"
-            >
-              {servicesCopy.titleLines[2]}
-            </span>
-          </h2>
-
-          <span className="svc-intro__rule svc-reveal" data-delay="460" aria-hidden="true" />
-
-          <p className="svc-intro__support svc-reveal" data-delay="540">
-            {servicesCopy.support}
-          </p>
-
-          <div className="svc-intro__flames svc-reveal" data-delay="680" aria-hidden="true">
-            {photographyServices.map((item, i) => (
-              <span
-                key={item.id}
-                className="svc-intro__flame"
-                style={{ '--i': i } as CSSProperties}
-              />
-            ))}
-          </div>
-          <p className="svc-intro__hint svc-reveal" data-delay="740" aria-hidden="true">
-            {servicesCopy.note}
-          </p>
-        </div>
-      </header>
-
+    <section className="svc" id="services" aria-label={servicesCopy.chapterName} ref={rootRef}>
       {/* Seven lamps */}
       <div className="svc-lamps">
         <div className="svc-lamps__head">

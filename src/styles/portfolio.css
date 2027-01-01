@@ -5,17 +5,11 @@
 
 .portfolio {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   isolation: isolate;
-  background: var(--teak-deep);
+  background: transparent;
   color: var(--ivory);
-}
-
-/* In the 3D journey the gallery rises over the warm doorway during the last
-   screen of the scroll track, so its heading is part of the transition. */
-.opening > .portfolio {
-  margin-top: -100vh;
-  margin-top: -100svh;
+  overflow-x: clip;
 }
 
 /* ---------- Hero / gallery title ---------- */
@@ -32,16 +26,15 @@
   padding: clamp(96px, 14vh, 170px) var(--gutter) clamp(96px, 14vh, 150px);
   background:
     radial-gradient(
-      ellipse 72% 54% at 50% 44%,
-      rgba(196, 154, 84, 0.14) 0%,
-      rgba(196, 154, 84, 0) 66%
+      ellipse 68% 50% at 50% 46%,
+      rgba(196, 154, 84, 0.12) 0%,
+      rgba(196, 154, 84, 0) 68%
     ),
     radial-gradient(
-      ellipse 70% 50% at 50% 108%,
-      rgba(62, 20, 24, 0.55) 0%,
+      ellipse 64% 40% at 50% 68%,
+      rgba(62, 20, 24, 0.34) 0%,
       rgba(62, 20, 24, 0) 72%
-    ),
-    linear-gradient(to bottom, #100a07 0%, #0c0806 55%, #0a0705 100%);
+    );
 }
 
 .portfolio__hero::before {
@@ -267,15 +260,18 @@
   }
 }
 
-/* ---------- Collection panel ---------- */
+/* ---------- Collection panel (full-screen edge-to-edge) ---------- */
 
 .portfolio__panel {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: clamp(56px, 9vh, 112px) var(--gutter) clamp(64px, 10vh, 130px);
+  width: 100%;
+  min-height: calc(100svh - 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(34px, 5.5vh, 64px) 0 clamp(38px, 6vh, 72px);
   transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
 .portfolio__panel.is-leaving {
@@ -284,7 +280,10 @@
 }
 
 .portfolio__chapter {
-  margin-bottom: clamp(40px, 7vh, 80px);
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto clamp(24px, 4vh, 42px);
+  padding: 0 var(--gutter);
 }
 
 .portfolio__chapter-label {
@@ -327,36 +326,64 @@
   text-wrap: balance;
 }
 
-/* ---------- Editorial photo grid ---------- */
+/* ---------- Full-screen horizontal auto-scrolling marquee ---------- */
 
-.portfolio__grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(18px, 2.4vw, 40px);
-  row-gap: clamp(46px, 6vw, 90px);
-  align-items: start;
+.portfolio__marquee {
+  --marquee-gap: clamp(16px, 2vw, 32px);
+  --marquee-height: clamp(320px, 60svh, 640px);
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 8px 0 12px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
 }
 
-.portfolio__item {
-  grid-column: var(--start, 1) / span var(--span, 12);
-  margin: var(--lift, 0px) 0 0;
-  opacity: 0;
-  transform: translateY(32px);
-  transition:
-    opacity 1.05s var(--ease-cinema),
-    transform 1.05s var(--ease-cinema);
-  transition-delay: calc(var(--i, 0) * 90ms);
+/* Edge fades handled via mask-image above so the shared canvas stays seamless */
+.portfolio__marquee::before,
+.portfolio__marquee::after {
+  content: none;
 }
 
-.portfolio__item.is-in {
-  opacity: 1;
-  transform: none;
+.portfolio__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: portfolio-scroll-left var(--marquee-duration, 30s) linear infinite;
+}
+
+/* Pause smoothly while hovering or focusing inside so visitors can view & click */
+.portfolio__marquee:hover .portfolio__track,
+.portfolio__marquee:focus-within .portfolio__track {
+  animation-play-state: paused;
+}
+
+@keyframes portfolio-scroll-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.portfolio__set {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  gap: var(--marquee-gap);
+  padding-right: var(--marquee-gap);
+}
+
+.portfolio__slide {
+  flex: 0 0 auto;
+  margin: 0;
 }
 
 .portfolio__frame {
   position: relative;
   display: block;
-  width: 100%;
+  width: auto;
   margin: 0;
   padding: 0;
   border: 0;
@@ -369,7 +396,8 @@
 .portfolio__mask {
   position: relative;
   display: block;
-  width: 100%;
+  height: var(--marquee-height);
+  width: auto;
   overflow: hidden;
   background: linear-gradient(135deg, #24160e 0%, #150d09 100%);
   box-shadow: 0 26px 60px -30px rgba(0, 0, 0, 0.85);
@@ -719,16 +747,12 @@
 /* ---------- Responsive ---------- */
 
 @media (max-width: 899px) {
-  .portfolio__grid {
-    grid-template-columns: 1fr;
-    row-gap: clamp(40px, 9vw, 60px);
-  }
-  .portfolio__item {
-    grid-column: 1 / -1;
-    margin-top: 0;
+  .portfolio__marquee {
+    --marquee-height: clamp(270px, 50svh, 460px);
   }
   .portfolio__panel {
-    padding-top: clamp(44px, 8vh, 72px);
+    min-height: auto;
+    padding-top: clamp(32px, 6vh, 52px);
   }
 }
 
@@ -785,8 +809,18 @@
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .portfolio__hero .reveal,
-  .portfolio__item {
+  .portfolio__marquee {
+    overflow-x: auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+  .portfolio__track {
+    animation: none;
+  }
+  .portfolio__set[aria-hidden='true'] {
+    display: none;
+  }
+  .portfolio__hero .reveal {
     opacity: 1;
     transform: none;
     transition: none;

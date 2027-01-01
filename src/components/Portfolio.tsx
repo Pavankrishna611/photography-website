@@ -19,8 +19,8 @@ const FIRST = portfolioCategories[0]
  * static fallback (reduced motion / no WebGL) it simply follows the stills.
  *
  * - One sticky category bar: no page refresh, smooth fade between collections.
- * - Editorial 12-column layout on wide screens; a single calm column on phones.
- * - Photographs reveal softly as they enter the viewport (IntersectionObserver).
+ * - Full-screen horizontal auto-scrolling marquee (scrolling continuously to
+ *   the left) for every category, pausing smoothly on hover/focus.
  * - Click / tap opens the Lightbox viewer.
  * - All image paths live in src/content/portfolio.ts.
  */
@@ -30,13 +30,12 @@ export function Portfolio() {
   const [activeId, setActiveId] = useState<PortfolioCategoryId>(FIRST.id)
   const [shownId, setShownId] = useState<PortfolioCategoryId>(FIRST.id)
   const [leaving, setLeaving] = useState(false)
-  const [visible, setVisible] = useState<Record<string, boolean>>({})
   const [heroIn, setHeroIn] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
   const heroRef = useRef<HTMLElement>(null)
   const tabsRef = useRef<HTMLDivElement>(null)
-  const gridRef = useRef<HTMLDivElement>(null)
+  const marqueeRef = useRef<HTMLDivElement>(null)
   const swapTimer = useRef<number | null>(null)
   const lastTrigger = useRef<HTMLButtonElement | null>(null)
 
@@ -75,42 +74,6 @@ export function Portfolio() {
     return () => io.disconnect()
   }, [reduced])
 
-  // Reveal each photograph softly when it enters the viewport.
-  useEffect(() => {
-    if (reduced) return
-    const grid = gridRef.current
-    if (!grid) return
-    const items = Array.from(grid.querySelectorAll<HTMLElement>('.portfolio__item'))
-    if (!items.length) return
-
-    if (typeof IntersectionObserver === 'undefined') {
-      setVisible(Object.fromEntries(shown.photos.map((photo) => [photo.id, true])))
-      return
-    }
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const added: string[] = []
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          const id = (entry.target as HTMLElement).dataset.id
-          if (id) added.push(id)
-          io.unobserve(entry.target)
-        }
-        if (added.length) {
-          setVisible((prev) => {
-            const next = { ...prev }
-            for (const id of added) next[id] = true
-            return next
-          })
-        }
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
-    )
-    items.forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [shown, reduced])
-
   // Warm the first two photos of a category before it is chosen.
   const prefetch = useCallback((id: PortfolioCategoryId) => {
     const cat = portfolioCategories.find((item) => item.id === id)
@@ -131,30 +94,27 @@ export function Portfolio() {
       if (reduced) {
         setShownId(id)
         setLeaving(false)
-        setVisible({})
         window.requestAnimationFrame(() => ScrollTrigger.refresh())
         return
       }
 
-      // Fade the old collection out, swap, then let the new one reveal.
+      // Fade the old collection out, swap, then reveal the new scrolling strip.
       setLeaving(true)
       if (swapTimer.current) window.clearTimeout(swapTimer.current)
       swapTimer.current = window.setTimeout(() => {
         swapTimer.current = null
         setShownId(id)
         setLeaving(false)
-        setVisible({})
 
-        // Each collection has its own height. Refresh the scroll-triggered
-        // transitions that follow, so they stay on their real positions.
+        // Refresh downstream ScrollTriggers cleanly.
         window.requestAnimationFrame(() => ScrollTrigger.refresh())
 
-        // If the visitor is deep in the grid, bring the new collection up.
-        const grid = gridRef.current
+        // If the visitor is deep below the strip, bring the new collection up.
+        const marquee = marqueeRef.current
         const tabs = tabsRef.current
-        if (grid) {
+        if (marquee) {
           const top =
-            grid.getBoundingClientRect().top + window.scrollY - (tabs?.offsetHeight ?? 0) - 56
+            marquee.getBoundingClientRect().top + window.scrollY - (tabs?.offsetHeight ?? 0) - 96
           if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' })
         }
       }, 210)
@@ -279,72 +239,76 @@ export function Portfolio() {
           <h3 className="portfolio__chapter-line">{shown.line}</h3>
         </div>
 
-        <div className="portfolio__grid" ref={gridRef} key={shown.id}>
-          {shown.photos.map((photo, i) => {
-            const style = {
-              '--start': photo.layout.start,
-              '--span': photo.layout.span,
-              '--lift': `${photo.layout.lift}px`,
-              '--i': i,
-            } as CSSProperties
-            const isIn = reduced || !!visible[photo.id]
-
-            return (
-              <figure
-                key={photo.id}
-                data-id={photo.id}
-                className={`portfolio__item${isIn ? ' is-in' : ''}`}
-                style={style}
+        <div
+          className="portfolio__marquee"
+          ref={marqueeRef}
+          key={shown.id}
+          style={{ '--marquee-duration': `${Math.max(22, shown.photos.length * 8)}s` } as CSSProperties}
+        >
+          <div className="portfolio__track">
+            {[0, 1].map((copyIndex) => (
+              <div
+                key={copyIndex}
+                className="portfolio__set"
+                aria-hidden={copyIndex === 1 ? true : undefined}
               >
-                <button
-                  type="button"
-                  className="portfolio__frame"
-                  onClick={() => openLightbox(i)}
-                  aria-label={`Open photograph: ${photo.title}. Placeholder image.`}
-                >
-                  <span
-                    className="portfolio__mask"
-                    style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
+                {shown.photos.map((photo, i) => (
+                  <figure
+                    key={`${copyIndex}-${photo.id}`}
+                    className="portfolio__slide"
                   >
-                    <img
-                      className="portfolio__img"
-                      src={photo.src}
-                      alt={photo.alt}
-                      width={photo.width}
-                      height={photo.height}
-                      loading={i < 2 ? 'eager' : 'lazy'}
-                      fetchPriority={i === 0 ? 'high' : 'auto'}
-                      decoding="async"
-                      draggable={false}
-                      onError={(event) => {
-                        event.currentTarget.style.opacity = '0'
-                        event.currentTarget
-                          .closest<HTMLElement>('.portfolio__frame')
-                          ?.setAttribute('data-failed', 'true')
-                      }}
-                    />
-                  </span>
-                  <span className="portfolio__zoom" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="16" height="16" focusable="false">
-                      <path
-                        d="M12 5v14M5 12h14"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.3"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
-                </button>
-                <figcaption className="portfolio__caption">
-                  <span className="portfolio__caption-title">{photo.title}</span>
-                  <span className="portfolio__caption-mark" aria-hidden="true">
-                    Placeholder
-                  </span>
-                </figcaption>
-              </figure>
-            )
-          })}
+                    <button
+                      type="button"
+                      className="portfolio__frame"
+                      tabIndex={copyIndex === 1 ? -1 : undefined}
+                      onClick={() => openLightbox(i)}
+                      aria-label={`Open photograph: ${photo.title}. Placeholder image.`}
+                    >
+                      <span
+                        className="portfolio__mask"
+                        style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
+                      >
+                        <img
+                          className="portfolio__img"
+                          src={photo.src}
+                          alt={copyIndex === 1 ? '' : photo.alt}
+                          width={photo.width}
+                          height={photo.height}
+                          loading={copyIndex === 0 && i < 3 ? 'eager' : 'lazy'}
+                          fetchPriority={copyIndex === 0 && i === 0 ? 'high' : 'auto'}
+                          decoding="async"
+                          draggable={false}
+                          onError={(event) => {
+                            event.currentTarget.style.opacity = '0'
+                            event.currentTarget
+                              .closest<HTMLElement>('.portfolio__frame')
+                              ?.setAttribute('data-failed', 'true')
+                          }}
+                        />
+                      </span>
+                      <span className="portfolio__zoom" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="16" height="16" focusable="false">
+                          <path
+                            d="M12 5v14M5 12h14"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.3"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      </span>
+                    </button>
+                    <figcaption className="portfolio__caption">
+                      <span className="portfolio__caption-title">{photo.title}</span>
+                      <span className="portfolio__caption-mark" aria-hidden="true">
+                        Placeholder
+                      </span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { FilmPlayer } from './FilmPlayer'
-import { FilmTransition } from './FilmTransition'
 import { allFilms, filmCategories, filmsCopy, formatFilmTime } from '../content/films'
 import type { Film, FilmCategoryId } from '../content/films'
 import { useReducedMotion } from '../hooks/useReducedMotion'
@@ -10,20 +9,24 @@ const FIRST_CAT = filmCategories[0]
 /** Cross-fade time when the featured film or the collection changes. */
 const SWAP_MS = 220
 
-/** Chapter 05 as a whole: the cinema doorway, then the film section. */
+/** Chapter 05 — The Cinematic Wedding Films Experience. */
 export function FilmsChapter() {
-  return (
-    <>
-      <FilmTransition />
-      <Films />
-    </>
-  )
+  return <Films />
 }
 
 function SlotPlayIcon() {
   return (
     <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
       <path d="M8.2 5.2v13.6L19 12z" fill="currentColor" />
+    </svg>
+  )
+}
+
+function YouTubeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+      <rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M10 9.2v5.6L15 12z" fill="currentColor" />
     </svg>
   )
 }
@@ -235,6 +238,37 @@ function Films() {
         </p>
       </header>
 
+      {/* Sticky category tab bar — placed above the video player, matching Chapter 04 */}
+      <div className="films__tabs">
+        <div className="films__tablist" role="tablist" aria-label={filmsCopy.tabsLabel}>
+          {filmCategories.map((cat, i) => {
+            const active = cat.id === activeCatId
+            return (
+              <button
+                key={cat.id}
+                id={`films-tab-${cat.id}`}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-controls="films-panel"
+                tabIndex={active ? 0 : -1}
+                className={`films__tab${active ? ' is-active' : ''}`}
+                onClick={() => selectCategory(cat.id)}
+                onPointerEnter={() => {
+                  if (cat.id !== activeCatId) prefetch(cat.id)
+                }}
+                onKeyDown={(event) => onTabKeyDown(event, i)}
+              >
+                <span className="films__tab-index" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                {cat.label}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
       {/* Featured film: large player + title and description */}
       <div
         ref={stageRef}
@@ -263,41 +297,24 @@ function Films() {
               </>
             )}
           </p>
+
+          <a
+            className="films__youtube"
+            href={shownFilm.youtubeUrl ?? filmsCopy.youtubeFallbackUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${filmsCopy.youtubeLabel}: ${shownFilm.title}`}
+            title={shownFilm.youtubeUrl ? shownFilm.youtubeUrl : filmsCopy.youtubeFallbackNote}
+          >
+            <YouTubeIcon />
+            <span>{filmsCopy.youtubeLabel}</span>
+            <span className="films__youtube-arrow" aria-hidden="true">↗</span>
+          </a>
         </aside>
       </div>
 
-      {/* Collections: tab bar + film slots */}
+      {/* Collections: film slots for the active category */}
       <div className="films__collections">
-        <div className="films__tabs">
-          <div className="films__tablist" role="tablist" aria-label={filmsCopy.tabsLabel}>
-            {filmCategories.map((cat, i) => {
-            const active = cat.id === activeCatId
-            return (
-              <button
-                key={cat.id}
-                id={`films-tab-${cat.id}`}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                aria-controls="films-panel"
-                tabIndex={active ? 0 : -1}
-                className={`films__tab${active ? ' is-active' : ''}`}
-                onClick={() => selectCategory(cat.id)}
-                onPointerEnter={() => {
-                  if (cat.id !== activeCatId) prefetch(cat.id)
-                }}
-                onKeyDown={(event) => onTabKeyDown(event, i)}
-              >
-                <span className="films__tab-index" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                {cat.label}
-              </button>
-            )
-            })}
-          </div>
-        </div>
-
         <div
           id="films-panel"
           className={`films__panel${listLeaving ? ' is-leaving' : ''}`}

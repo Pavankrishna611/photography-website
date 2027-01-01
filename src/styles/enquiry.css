@@ -339,7 +339,7 @@
   z-index: 4;
   isolation: isolate;
   color: var(--ivory);
-  background: #0c0806;
+  background: transparent;
 }
 
 .enq-fade {
@@ -365,23 +365,14 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 88vh;
-  min-height: 88svh;
-  padding: clamp(96px, 18vh, 190px) var(--gutter) clamp(64px, 10vh, 110px);
+  min-height: auto;
+  padding: clamp(44px, 7vh, 72px) var(--gutter) clamp(64px, 10vh, 110px);
   text-align: center;
-  background:
-    radial-gradient(ellipse 50% 34% at 50% 0%, rgba(240, 162, 74, 0.34) 0%, rgba(140, 58, 28, 0.18) 40%, rgba(12, 8, 6, 0) 72%),
-    radial-gradient(ellipse 64% 46% at 50% 30%, rgba(120, 40, 24, 0.34) 0%, rgba(62, 20, 24, 0.18) 46%, rgba(12, 8, 6, 0) 76%),
-    linear-gradient(to bottom, #0c0806 0%, #150b08 34%, #1d0d0a 58%, #120a08 84%, #0c0806 100%);
+  background: transparent;
 }
 
 .enq-intro__light {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 40% 30% at 50% 12%, rgba(240, 162, 74, 0.15), rgba(240, 162, 74, 0) 70%),
-    linear-gradient(to bottom, rgba(12, 8, 6, 0) 52%, rgba(12, 8, 6, 0.66) 86%, #0c0806 100%);
+  display: none;
 }
 
 .enq-intro__inner {
@@ -455,14 +446,19 @@
   opacity: 1;
 }
 
+.enq-intro__line-fold {
+  display: block;
+  padding-left: 0.06em;
+  text-shadow:
+    0 2px 40px rgba(12, 8, 6, 0.7),
+    0 0 90px rgba(240, 162, 74, 0.12);
+}
+
 .enq-intro__line--gold {
   font-style: italic;
   padding-right: 0.05em;
+  /* Solid antique-gold tone so 3D FoldText panels keep their crisp crease shading. */
   color: var(--brass-pale);
-  background: linear-gradient(180deg, #fbf1e0 0%, #e8c98f 52%, #c49a54 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
   text-shadow: none;
 }
 
@@ -492,9 +488,8 @@
   position: relative;
   padding: clamp(20px, 4vh, 48px) var(--gutter) clamp(90px, 15vh, 170px);
   background:
-    radial-gradient(ellipse 55% 32% at 86% 6%, rgba(62, 20, 24, 0.48) 0%, rgba(62, 20, 24, 0) 70%),
-    radial-gradient(ellipse 46% 30% at 6% 86%, rgba(196, 154, 84, 0.08) 0%, rgba(196, 154, 84, 0) 70%),
-    #0c0806;
+    radial-gradient(ellipse 52% 34% at 82% 34%, rgba(62, 20, 24, 0.28) 0%, rgba(62, 20, 24, 0) 72%),
+    radial-gradient(ellipse 44% 30% at 14% 72%, rgba(196, 154, 84, 0.06) 0%, rgba(196, 154, 84, 0) 70%);
 }
 
 .enq-body__inner {
@@ -529,23 +524,25 @@
   min-width: 0;
 }
 
-/* ---------- Form panel ---------- */
+/* ---------- Form panel + SpotlightCard overrides ---------- */
 
-.enq-form,
-.enq-ready {
-  position: relative;
-  padding: clamp(22px, 3vw, 42px) clamp(20px, 2.8vw, 40px) clamp(24px, 3.2vw, 42px);
-  border: 1px solid rgba(196, 154, 84, 0.26);
-  background:
-    linear-gradient(to bottom, rgba(196, 154, 84, 0.07) 0%, rgba(196, 154, 84, 0) 26%),
-    #0f0907;
-  box-shadow:
+.enq-spot {
+  --spotlight-card-surface: #0f0907;
+  --spotlight-card-border: rgba(196, 154, 84, 0.24);
+  --spotlight-card-shadow:
     0 50px 120px -60px rgba(0, 0, 0, 0.95),
-    0 0 100px -70px rgba(240, 162, 74, 0.3);
+    0 0 100px -70px rgba(240, 162, 74, 0.28);
+  border-radius: 0;
 }
 
-.enq-form::before,
-.enq-ready::before {
+.enq-spot--form {
+  padding: 0;
+  background:
+    linear-gradient(to bottom, rgba(196, 154, 84, 0.07) 0%, rgba(196, 154, 84, 0) 26%),
+    var(--spotlight-card-surface);
+}
+
+.enq-spot--form::before {
   content: '';
   position: absolute;
   left: 0;
@@ -554,6 +551,17 @@
   height: 1px;
   background: linear-gradient(to right, rgba(196, 154, 84, 0), var(--gold) 50%, rgba(196, 154, 84, 0));
   opacity: 0.75;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.enq-form,
+.enq-ready {
+  position: relative;
+  padding: clamp(22px, 3vw, 42px) clamp(20px, 2.8vw, 40px) clamp(24px, 3.2vw, 42px);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .enq-form__head {
@@ -986,12 +994,12 @@
 
 .enq-card {
   position: relative;
+  width: 100%;
   padding: clamp(22px, 2.4vw, 32px) clamp(20px, 2.2vw, 30px);
-  border: 1px solid rgba(196, 154, 84, 0.22);
+  border: 0;
   background:
     linear-gradient(to bottom, rgba(196, 154, 84, 0.06) 0%, rgba(196, 154, 84, 0) 36%),
-    #0f0907;
-  box-shadow: 0 40px 90px -56px rgba(0, 0, 0, 0.9);
+    var(--spotlight-card-surface);
 }
 
 .enq-contact__name {
