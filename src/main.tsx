@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { StrictMode, Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 
 // Self-hosted fonts — no request to Google Fonts.
@@ -21,8 +21,17 @@ import './styles/about.css'
 import './styles/enquiry.css'
 import App from './App'
 
+const AdminApp = lazy(() => import('./admin/AdminApp'))
+const isAdminRoute = window.location.pathname.startsWith('/admin')
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {isAdminRoute ? (
+      <Suspense fallback={null}>
+        <AdminApp />
+      </Suspense>
+    ) : (
+      <App />
+    )}
   </StrictMode>,
 )

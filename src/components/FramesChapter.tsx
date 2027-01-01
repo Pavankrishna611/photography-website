@@ -3,8 +3,8 @@ import type { CSSProperties } from 'react'
 import { Lightbox } from './Lightbox'
 import type { LightboxPhoto } from './Lightbox'
 import { opening } from '../content/opening'
-import { photoFrames } from '../content/photos'
 import type { PhotoFrame } from '../content/photos'
+import { useLiveContent } from '../lib/contentStore'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 type PairMeta = {
@@ -62,6 +62,7 @@ const CATEGORY_LABEL: Record<PhotoFrame['category'], string> = {
  */
 export function FramesChapter({ showHero = false }: { showHero?: boolean }) {
   const reduced = useReducedMotion()
+  const { photoFrames, settings } = useLiveContent()
   const heroRef = useRef<HTMLElement>(null)
   const pairRefs = useRef<(HTMLDivElement | null)[]>([])
   const [heroIn, setHeroIn] = useState(false)
@@ -71,12 +72,12 @@ export function FramesChapter({ showHero = false }: { showHero?: boolean }) {
 
   const featured = useMemo(
     () => photoFrames.find((p) => p.featured) ?? photoFrames[photoFrames.length - 1],
-    [],
+    [photoFrames],
   )
 
   const byId = useMemo(
     () => new Map(photoFrames.map((p) => [p.id, p])),
-    [],
+    [photoFrames],
   )
 
   // All 7 photos in viewing order (large main photo first, then the 3 pairs).
@@ -219,7 +220,7 @@ export function FramesChapter({ showHero = false }: { showHero?: boolean }) {
           <div className="fc-bg__sticky">
             <img
               className="fc-bg__img"
-              src="/media/hero/frames-floral-bg.jpg"
+              src={settings.floralBgUrl}
               alt=""
               width={735}
               height={490}
@@ -320,11 +321,6 @@ export function FramesChapter({ showHero = false }: { showHero?: boolean }) {
         </div>
         </div>
       </div>
-
-      <footer className="fc-foot">
-        <span className="fc-foot__rule" aria-hidden="true" />
-        <p>{opening.gallery.note}</p>
-      </footer>
 
       {lightboxIndex !== null && (
         <Lightbox

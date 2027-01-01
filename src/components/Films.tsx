@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { FilmPlayer } from './FilmPlayer'
-import { allFilms, filmCategories, filmsCopy, formatFilmTime } from '../content/films'
+import { filmsCopy, formatFilmTime } from '../content/films'
 import type { Film, FilmCategoryId } from '../content/films'
+import { useLiveContent } from '../lib/contentStore'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
-const FIRST_CAT = filmCategories[0]
 /** Cross-fade time when the featured film or the collection changes. */
 const SWAP_MS = 220
 
@@ -47,10 +47,13 @@ function YouTubeIcon() {
  */
 function Films() {
   const reduced = useReducedMotion()
+  const { filmCategories } = useLiveContent()
+  const firstCat = filmCategories[0]
+  const allFilms = useMemo(() => filmCategories.flatMap((cat) => cat.films), [filmCategories])
 
-  const [activeCatId, setActiveCatId] = useState<FilmCategoryId>(FIRST_CAT.id)
-  const [shownCatId, setShownCatId] = useState<FilmCategoryId>(FIRST_CAT.id)
-  const [filmId, setFilmId] = useState<string>(FIRST_CAT.films[0].id)
+  const [activeCatId, setActiveCatId] = useState<FilmCategoryId>(firstCat.id)
+  const [shownCatId, setShownCatId] = useState<FilmCategoryId>(firstCat.id)
+  const [filmId, setFilmId] = useState<string>(firstCat.films[0].id)
   const [stageLeaving, setStageLeaving] = useState(false)
   const [listLeaving, setListLeaving] = useState(false)
   const [heroIn, setHeroIn] = useState(false)
@@ -61,7 +64,7 @@ function Films() {
   const stageTimer = useRef<number | null>(null)
   const listTimer = useRef<number | null>(null)
 
-  const shownCat = filmCategories.find((cat) => cat.id === shownCatId) ?? FIRST_CAT
+  const shownCat = filmCategories.find((cat) => cat.id === shownCatId) ?? firstCat
   const shownFilm = allFilms.find((film) => film.id === filmId) ?? allFilms[0]
   const shownIndex = filmCategories.findIndex((cat) => cat.id === shownCatId)
 
@@ -125,7 +128,7 @@ function Films() {
       const img = new Image()
       img.src = film.poster
     }
-  }, [])
+  }, [filmCategories])
 
   // Show a film in the featured player with a soft cross-fade.
   const selectFilm = useCallback(
@@ -159,7 +162,7 @@ function Films() {
     (id: FilmCategoryId) => {
       if (id === activeCatId) return
       setActiveCatId(id)
-      const cat = filmCategories.find((item) => item.id === id) ?? FIRST_CAT
+      const cat = filmCategories.find((item) => item.id === id) ?? firstCat
       const nextFilm = cat.films[0]
 
       if (reduced) {
@@ -186,7 +189,7 @@ function Films() {
         setStageLeaving(false)
       }, SWAP_MS)
     },
-    [activeCatId, reduced],
+    [activeCatId, reduced, filmCategories, firstCat],
   )
 
   const onTabKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -208,12 +211,6 @@ function Films() {
   return (
     <section className="films" id="films" aria-labelledby="films-title">
       <header ref={heroRef} className={`films__hero${heroIn || reduced ? ' is-in' : ''}`}>
-        <p className="films__eyebrow reveal" style={{ '--d': '0ms' } as CSSProperties}>
-          <span className="films__eyebrow-line" aria-hidden="true" />
-          <span>{filmsCopy.eyebrow}</span>
-          <span className="films__eyebrow-line" aria-hidden="true" />
-        </p>
-
         <h2 id="films-title" className="films__title">
           <span className="films__title-line reveal" style={{ '--d': '140ms' } as CSSProperties}>
             {filmsCopy.titleLines[0]}

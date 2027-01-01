@@ -1,3 +1,5 @@
+import { isSupabaseConfigured, supabase } from '../lib/supabase'
+
 /**
  * Chapter 09 — Enquiry & Booking.
  *
@@ -289,12 +291,38 @@ export type EnquirySubmitResult = {
 }
 
 /**
- * Sends the enquiry when a backend is configured. With the current config
- * (`enquiryBackend.enabled === false`) it makes no network request and
- * returns `{ ok: true, mode: 'local' }`, so the form shows the "ready" state
- * and never claims that the enquiry was sent or stored.
+ * Sends the enquiry to Supabase when configured, otherwise to the optional
+ * `enquiryBackend` webhook. When neither is connected, it makes no network
+ * request and returns `{ ok: true, mode: 'local' }`, so the form shows the
+ * "ready" state and never claims that the enquiry was sent or stored.
  */
 export async function submitEnquiry(details: EnquiryDetails): Promise<EnquirySubmitResult> {
+  if (isSupabaseConfigured && supabase) {
+    try {
+      const { error } = await supabase.from('enquiries').insert({
+        name: details.name.trim(),
+        phone: details.phone.trim(),
+        event_type: details.eventType,
+        event_type_label: eventTypeLabel(details.eventType),
+        event_date: details.eventDate || null,
+        location: details.location.trim(),
+        message: details.message.trim(),
+        status: 'new',
+        source_page: typeof window !== 'undefined' ? window.location.href : '',
+      })
+      if (error) {
+        return { ok: false, mode: 'server', error: error.message }
+      }
+      return { ok: true, mode: 'server' }
+    } catch (error) {
+      return {
+        ok: false,
+        mode: 'server',
+        error: error instanceof Error ? error.message : 'Network error.',
+      }
+    }
+  }
+
   const { enabled, endpoint, method } = enquiryBackend
   if (!enabled || !endpoint) {
     return { ok: true, mode: 'local' }

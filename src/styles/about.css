@@ -818,7 +818,7 @@
 
 .abt-philosophy {
   position: relative;
-  padding: clamp(84px, 14vh, 160px) var(--gutter);
+  padding: clamp(44px, 7vh, 84px) var(--gutter) clamp(84px, 14vh, 160px);
   text-align: center;
   background:
     radial-gradient(ellipse 58% 42% at 50% 48%, rgba(120, 40, 24, 0.24) 0%, rgba(62, 20, 24, 0.12) 48%, rgba(12, 8, 6, 0) 74%);

@@ -16,33 +16,19 @@
 
 .portfolio__hero {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: 82vh;
+  min-height: 82svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: clamp(96px, 14vh, 170px) var(--gutter) clamp(96px, 14vh, 150px);
-  background:
-    radial-gradient(
-      ellipse 68% 50% at 50% 46%,
-      rgba(196, 154, 84, 0.12) 0%,
-      rgba(196, 154, 84, 0) 68%
-    ),
-    radial-gradient(
-      ellipse 64% 40% at 50% 68%,
-      rgba(62, 20, 24, 0.34) 0%,
-      rgba(62, 20, 24, 0) 72%
-    );
+  padding: clamp(56px, 9vh, 96px) var(--gutter) clamp(72px, 11vh, 120px);
+  background: transparent;
 }
 
 .portfolio__hero::before {
-  content: '';
-  position: absolute;
-  inset: clamp(14px, 2.2vw, 30px);
-  border: 1px solid rgba(196, 154, 84, 0.2);
-  pointer-events: none;
+  content: none;
 }
 
 .portfolio__eyebrow {
@@ -533,7 +519,7 @@
 .portfolio__foot {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 0 var(--gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(40px, 7vh, 72px));
+  padding: 0 var(--gutter) clamp(18px, 3vh, 28px);
   text-align: center;
 }
 
@@ -541,7 +527,7 @@
   display: block;
   width: 100%;
   height: 1px;
-  margin-bottom: clamp(20px, 3vh, 30px);
+  margin-bottom: 0;
   background: linear-gradient(
     to right,
     rgba(196, 154, 84, 0),

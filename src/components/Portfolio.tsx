@@ -3,13 +3,12 @@ import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Lightbox } from './Lightbox'
-import { portfolio, portfolioCategories } from '../content/portfolio'
+import { portfolio } from '../content/portfolio'
 import type { PortfolioCategoryId } from '../content/portfolio'
+import { useLiveContent } from '../lib/contentStore'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const FIRST = portfolioCategories[0]
 
 /**
  * Chapter 04 — The Grand Wedding Portfolio Gallery.
@@ -26,9 +25,11 @@ const FIRST = portfolioCategories[0]
  */
 export function Portfolio() {
   const reduced = useReducedMotion()
+  const { portfolioCategories } = useLiveContent()
+  const firstCategory = portfolioCategories[0]
 
-  const [activeId, setActiveId] = useState<PortfolioCategoryId>(FIRST.id)
-  const [shownId, setShownId] = useState<PortfolioCategoryId>(FIRST.id)
+  const [activeId, setActiveId] = useState<PortfolioCategoryId>(firstCategory.id)
+  const [shownId, setShownId] = useState<PortfolioCategoryId>(firstCategory.id)
   const [leaving, setLeaving] = useState(false)
   const [heroIn, setHeroIn] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
@@ -40,8 +41,8 @@ export function Portfolio() {
   const lastTrigger = useRef<HTMLButtonElement | null>(null)
 
   const shown = useMemo(
-    () => portfolioCategories.find((cat) => cat.id === shownId) ?? FIRST,
-    [shownId],
+    () => portfolioCategories.find((cat) => cat.id === shownId) ?? firstCategory,
+    [portfolioCategories, shownId, firstCategory],
   )
   const shownIndex = portfolioCategories.findIndex((cat) => cat.id === shownId)
 
@@ -82,7 +83,7 @@ export function Portfolio() {
       const img = new Image()
       img.src = photo.src
     }
-  }, [])
+  }, [portfolioCategories])
 
   const selectCategory = useCallback(
     (id: PortfolioCategoryId) => {
@@ -157,12 +158,6 @@ export function Portfolio() {
         ref={heroRef}
         className={`portfolio__hero${heroIn || reduced ? ' is-in' : ''}`}
       >
-        <p className="portfolio__eyebrow reveal" style={{ '--d': '0ms' } as CSSProperties}>
-          <span className="portfolio__eyebrow-line" aria-hidden="true" />
-          <span>{portfolio.eyebrow}</span>
-          <span className="portfolio__eyebrow-line" aria-hidden="true" />
-        </p>
-
         <h2 id="portfolio-title" className="portfolio__title">
           <span
             className="portfolio__title-line reveal"
@@ -314,7 +309,6 @@ export function Portfolio() {
 
       <footer className="portfolio__foot">
         <span className="portfolio__foot-rule" aria-hidden="true" />
-        <p>{portfolio.note}</p>
       </footer>
 
       {lightboxIndex !== null && (

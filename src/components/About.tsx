@@ -3,8 +3,9 @@ import type { CSSProperties } from 'react'
 import { Lightbox } from './Lightbox'
 import SpotlightCard from './SpotlightCard'
 import FoldText from './FoldText'
-import { aboutCopy, aboutPhilosophy, aboutVisuals } from '../content/about'
+import { aboutCopy, aboutPhilosophy } from '../content/about'
 import type { AboutVisual } from '../content/about'
+import { useLiveContent } from '../lib/contentStore'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 /** Chapter 08 — About Justin Dev Photography. */
@@ -49,6 +50,7 @@ function ZoomIcon() {
  */
 function About() {
   const reduced = useReducedMotion()
+  const { aboutVisuals } = useLiveContent()
 
   const rootRef = useRef<HTMLElement>(null)
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
@@ -85,12 +87,15 @@ function About() {
     if (trigger) window.requestAnimationFrame(() => trigger.focus())
   }, [])
 
-  const openVisual = useCallback((visual: AboutVisual) => {
-    const index = aboutVisuals.findIndex((item) => item.id === visual.id)
-    if (index < 0) return
-    lastTrigger.current = triggers.current.get(visual.id) ?? null
-    setActiveIndex(index)
-  }, [])
+  const openVisual = useCallback(
+    (visual: AboutVisual) => {
+      const index = aboutVisuals.findIndex((item) => item.id === visual.id)
+      if (index < 0) return
+      lastTrigger.current = triggers.current.get(visual.id) ?? null
+      setActiveIndex(index)
+    },
+    [aboutVisuals],
+  )
 
   const renderVisual = (visual: AboutVisual) => {
     const style = {
@@ -217,11 +222,6 @@ function About() {
         <div className="abt-grid" role="group" aria-label={aboutCopy.editorial.title}>
           {aboutVisuals.map((visual) => renderVisual(visual))}
         </div>
-
-        <footer className="abt-story__foot">
-          <span className="abt-story__foot-rule" aria-hidden="true" />
-          <p>{aboutCopy.editorial.note}</p>
-        </footer>
       </section>
 
       {/* 4. Photography philosophy */}

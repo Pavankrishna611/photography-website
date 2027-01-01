@@ -4,7 +4,6 @@ import {
   buildWhatsAppLink,
   buildWhatsAppMessage,
   emptyEnquiry,
-  enquiryContact,
   enquiryCopy,
   eventTypeLabel,
   eventTypes,
@@ -14,6 +13,7 @@ import {
   submitEnquiry,
 } from '../content/enquiry'
 import type { EnquiryDetails } from '../content/enquiry'
+import { useLiveContent } from '../lib/contentStore'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import FoldText from './FoldText'
 import SpotlightCard from './SpotlightCard'
@@ -113,6 +113,7 @@ function CheckIcon() {
  */
 function Enquiry() {
   const reduced = useReducedMotion()
+  const { settings } = useLiveContent()
   const rootRef = useRef<HTMLElement>(null)
   const formRef = useRef<HTMLFormElement>(null)
   const confirmRef = useRef<HTMLDivElement>(null)
@@ -133,10 +134,13 @@ function Enquiry() {
     ).padStart(2, '0')}`
   }, [])
 
-  const waMessage = useMemo(() => buildWhatsAppMessage(values), [values])
+  const waMessage = useMemo(
+    () => buildWhatsAppMessage(values, settings.brandName),
+    [values, settings.brandName],
+  )
   const waLink = useMemo(
-    () => buildWhatsAppLink(enquiryContact.whatsappNumber, waMessage),
-    [waMessage],
+    () => buildWhatsAppLink(settings.whatsappNumber, waMessage),
+    [settings.whatsappNumber, waMessage],
   )
   const waNumberMissing = waLink === null
 
@@ -665,7 +669,7 @@ function Enquiry() {
                         <p className="enq-wa__note" id="enq-wa-pending-confirm">
                           {enquiryCopy.whatsappPendingNote}
                           <span className="enq-wa__placeholder">
-                            {enquiryCopy.whatsappPlaceholderLabel}: {enquiryContact.whatsappNumber}
+                            {enquiryCopy.whatsappPlaceholderLabel}: {settings.whatsappNumber}
                           </span>
                         </p>
                       )}
@@ -720,17 +724,17 @@ function Enquiry() {
                   {enquiryCopy.contactKicker}
                 </p>
                 <h3 id="enq-contact-name" className="enq-contact__name">
-                  {enquiryContact.brandName}
+                  {settings.brandName}
                 </h3>
                 <span className="enq-contact__rule" aria-hidden="true" />
                 <dl className="enq-contact__list">
                   <div>
                     <dt>{enquiryCopy.contactLabels.location}</dt>
-                    <dd>{enquiryContact.location}</dd>
+                    <dd>{settings.location}</dd>
                   </div>
                   <div>
                     <dt>{enquiryCopy.contactLabels.coverage}</dt>
-                    <dd>{enquiryContact.coverage}</dd>
+                    <dd>{settings.coverage}</dd>
                   </div>
                 </dl>
               </SpotlightCard>
@@ -764,7 +768,7 @@ function Enquiry() {
                   <p className="enq-wa__note" id="enq-wa-pending-aside">
                     {enquiryCopy.whatsappPendingNote}
                     <span className="enq-wa__placeholder">
-                      {enquiryCopy.whatsappPlaceholderLabel}: {enquiryContact.whatsappNumber}
+                      {enquiryCopy.whatsappPlaceholderLabel}: {settings.whatsappNumber}
                     </span>
                   </p>
                 )}

@@ -299,7 +299,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: clamp(72px, 11vh, 130px) var(--gutter) clamp(52px, 8vh, 92px);
+  padding: clamp(32px, 5vh, 52px) var(--gutter) clamp(44px, 7vh, 76px);
   background:
     radial-gradient(
       ellipse 64% 48% at 50% 48%,
@@ -340,7 +340,7 @@
 }
 
 .films__title {
-  margin: clamp(24px, 4.6vh, 48px) 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(2.15rem, 6.6vw, 6.2rem);

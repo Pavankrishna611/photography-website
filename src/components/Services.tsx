@@ -4,7 +4,8 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { LampFallback } from './LampFallback'
 import { LampGlyph } from './LampGlyph'
-import { photographyServices, servicesCopy } from '../content/services'
+import { servicesCopy } from '../content/services'
+import { useLiveContent } from '../lib/contentStore'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useDeviceTier } from '../hooks/useDeviceTier'
 
@@ -74,6 +75,7 @@ function CloseIcon() {
 function Services() {
   const reduced = useReducedMotion()
   const tier = useDeviceTier()
+  const { services: photographyServices } = useLiveContent()
   const use3D = !reduced && tier !== 'fallback'
 
   const [selected, setSelected] = useState(0)
@@ -187,10 +189,13 @@ function Services() {
     }
   }, [reduced])
 
-  const select = useCallback((index: number) => {
-    if (index < 0 || index >= photographyServices.length) return
-    setSelected(index)
-  }, [])
+  const select = useCallback(
+    (index: number) => {
+      if (index < 0 || index >= photographyServices.length) return
+      setSelected(index)
+    },
+    [photographyServices.length],
+  )
 
   const onHover = useCallback((index: number | null) => {
     setHovered(index)

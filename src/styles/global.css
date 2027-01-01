@@ -158,6 +158,115 @@ body {
   background: linear-gradient(to bottom, var(--brass-pale), rgba(230, 201, 143, 0.05));
 }
 
+/* ---------- Floating WhatsApp enquiry button (appears after water drop) ---------- */
+
+.wa-fab {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 28px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(16px, 2.6vh, 28px));
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--brass-pale);
+  opacity: 0;
+  transform: translateY(14px) scale(0.9);
+  pointer-events: none;
+  transition:
+    opacity 0.55s var(--ease-cinema),
+    transform 0.55s var(--ease-cinema);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wa-fab.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.wa-fab__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(230, 201, 143, 0.52);
+  background: radial-gradient(circle at 35% 30%, rgba(56, 26, 18, 0.92), rgba(14, 9, 7, 0.92));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 14px 36px -12px rgba(0, 0, 0, 0.85),
+    0 0 28px -10px rgba(240, 162, 74, 0.34);
+  transition:
+    transform 0.4s var(--ease-cinema),
+    border-color 0.3s ease,
+    box-shadow 0.4s ease,
+    color 0.3s ease;
+}
+
+.wa-fab__label {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 201, 143, 0.34);
+  background: rgba(14, 9, 7, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.56rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--brass-pale);
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s var(--ease-cinema);
+}
+
+.wa-fab:hover .wa-fab__icon,
+.wa-fab:focus-visible .wa-fab__icon {
+  transform: translateY(-2px) scale(1.06);
+  border-color: var(--brass-pale);
+  color: #fbf1e0;
+  box-shadow:
+    0 18px 42px -12px rgba(0, 0, 0, 0.9),
+    0 0 36px -6px rgba(240, 162, 74, 0.48);
+}
+
+.wa-fab:hover .wa-fab__label,
+.wa-fab:focus-visible .wa-fab__label {
+  opacity: 1;
+  transform: none;
+}
+
+.wa-fab:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+@media (max-width: 767px) {
+  .wa-fab__label {
+    display: none;
+  }
+  .wa-fab__icon {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-fab,
+  .wa-fab__icon,
+  .wa-fab__label {
+    transition: none;
+  }
+}
+
 /* ---------- Overlay (HTML text over the 3D scene) ---------- */
 
 .overlay {
@@ -361,10 +470,11 @@ body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: #f7ecda;
+  color: #fffbf2;
   text-shadow:
-    0 2px 34px rgba(8, 5, 3, 0.72),
-    0 0 60px rgba(240, 162, 74, 0.1);
+    0 2px 28px rgba(8, 5, 3, 0.78),
+    0 0 26px rgba(255, 232, 188, 0.42),
+    0 0 68px rgba(246, 186, 98, 0.28);
   will-change: transform, opacity, filter;
 }
 
@@ -391,8 +501,11 @@ body {
   font-size: clamp(0.62rem, 1.25vw, 0.8rem);
   letter-spacing: 0.58em;
   text-transform: uppercase;
-  color: var(--brass-pale);
-  text-shadow: 0 1px 14px rgba(8, 5, 3, 0.85);
+  color: #f7d996;
+  text-shadow:
+    0 1px 16px rgba(8, 5, 3, 0.88),
+    0 0 18px rgba(247, 210, 128, 0.52),
+    0 0 42px rgba(240, 174, 72, 0.34);
 }
 
 .brand__tagline {

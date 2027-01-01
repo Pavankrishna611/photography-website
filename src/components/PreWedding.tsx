@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import DomeGallery from './DomeGallery'
 import FoldText from './FoldText'
-import { preWeddingCopy, preWeddingStoryPhotos } from '../content/prewedding'
+import { preWeddingCopy } from '../content/prewedding'
+import { useLiveContent } from '../lib/contentStore'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 /** Chapter 06 — Pre-Wedding & Couple Stories. */
@@ -18,17 +19,18 @@ export function PreWeddingChapter() {
  */
 function PreWedding() {
   const reduced = useReducedMotion()
+  const { preWeddingPhotos } = useLiveContent()
 
   const nextRef = useRef<HTMLElement>(null)
   const [nextIn, setNextIn] = useState(false)
 
   const domeImages = useMemo(
     () =>
-      preWeddingStoryPhotos.map((photo) => ({
+      preWeddingPhotos.map((photo) => ({
         src: photo.src,
         alt: photo.alt,
       })),
-    [],
+    [preWeddingPhotos],
   )
 
   // Reveal the closing chapter block when it enters the view.

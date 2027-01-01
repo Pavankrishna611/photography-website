@@ -10,6 +10,7 @@ import { ServicesChapter } from './components/Services'
 import { AboutChapter } from './components/About'
 import { EnquiryChapter } from './components/Enquiry'
 import { StaticHero } from './components/StaticHero'
+import { WhatsAppFloat } from './components/WhatsAppFloat'
 import { useReducedMotion } from './hooks/useReducedMotion'
 import { useDeviceTier } from './hooks/useDeviceTier'
 import { journey } from './experience/journey'
@@ -88,6 +89,7 @@ export default function App() {
       <ServicesChapter />
       <AboutChapter />
       <EnquiryChapter />
+      <WhatsAppFloat />
     </main>
   )
 }

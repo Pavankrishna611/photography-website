@@ -6,6 +6,7 @@ import { PreWeddingChapter } from './PreWedding'
 import { ServicesChapter } from './Services'
 import { AboutChapter } from './About'
 import { EnquiryChapter } from './Enquiry'
+import { WhatsAppFloat } from './WhatsAppFloat'
 
 /**
  * Lightweight fallback: shown when WebGL is missing, when the device is too
@@ -50,6 +51,7 @@ export function StaticHero() {
 
       {/* Chapter 09 — the enquiry form works in every mode. */}
       <EnquiryChapter />
+      <WhatsAppFloat alwaysVisible />
     </main>
   )
 }
